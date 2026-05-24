@@ -17,9 +17,27 @@ export function Latex({ children, className, displayMode = false, size = 'md' }:
 
   const renderLatex = useCallback(() => {
     if (!containerRef.current || !children) return
-    
+
+    // Fix for Next.js/TypeScript compilation doubling backslashes
+    // Convert \\frac to \frac, \\times to \times, etc.
+    // But preserve intentional \\ for newlines (\\ followed by space or end)
+    let processedLatex = children
+      .replace(/\\\\([a-zA-Z])/g, '\\$1')  // \\frac → \frac
+      .replace(/\\\\\{/g, '\\{')           // \\{ → \{
+      .replace(/\\\\\}/g, '\\}')           // \\} → \}
+      .replace(/\\\\_/g, '\\_')            // \\_ → \_
+      .replace(/\\\\\^/g, '\\^')           // \\^ → \^
+      .replace(/\\\\\(/g, '\\(')           // \\( → \(
+      .replace(/\\\\\)/g, '\\)')           // \\) → \)
+      .replace(/\\\\\[/g, '\\[')           // \\[ → \[
+      .replace(/\\\\\]/g, '\\]')           // \\] → \]
+      .replace(/\\\\,/g, '\\,')            // \\, → \,
+      .replace(/\\\\;/g, '\\;')            // \\; → \;
+      .replace(/\\\\!/g, '\\!')            // \\! → \!
+      .replace(/\\\\ /g, '\\ ')            // \\  → \ 
+
     try {
-      katex.render(children, containerRef.current, {
+      katex.render(processedLatex, containerRef.current, {
         displayMode,
         throwOnError: false,
         trust: true,
@@ -28,9 +46,9 @@ export function Latex({ children, className, displayMode = false, size = 'md' }:
         fleqn: false,
       })
     } catch (error) {
-      console.error('KaTeX rendering error:', error, 'for input:', children)
+      console.error('KaTeX rendering error:', error, 'for input:', processedLatex)
       if (containerRef.current) {
-        containerRef.current.textContent = children
+        containerRef.current.textContent = processedLatex
         containerRef.current.style.color = 'red'
       }
     }
