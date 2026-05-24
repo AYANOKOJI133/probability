@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useRef, useCallback } from 'react'
 import katex from 'katex'
 import { cn } from '@/lib/utils'
 
@@ -11,24 +11,34 @@ interface LatexProps {
   size?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
-// Main LaTeX component for rendering math
+// Main LaTeX component for rendering math - using ref for direct DOM manipulation
 export function Latex({ children, className, displayMode = false, size = 'md' }: LatexProps) {
-  // Memoize the rendered HTML to prevent unnecessary re-renders
-  const renderedHtml = useMemo(() => {
-    if (!children) return ''
+  const containerRef = useRef<HTMLSpanElement>(null)
+
+  const renderLatex = useCallback(() => {
+    if (!containerRef.current || !children) return
+    
     try {
-      return katex.renderToString(children, {
+      katex.render(children, containerRef.current, {
         displayMode,
         throwOnError: false,
         trust: true,
         strict: false,
         output: 'html',
+        fleqn: false,
       })
     } catch (error) {
       console.error('KaTeX rendering error:', error, 'for input:', children)
-      return children
+      if (containerRef.current) {
+        containerRef.current.textContent = children
+        containerRef.current.style.color = 'red'
+      }
     }
   }, [children, displayMode])
+
+  useEffect(() => {
+    renderLatex()
+  }, [renderLatex])
 
   const sizeClasses = {
     sm: 'text-sm',
@@ -37,18 +47,16 @@ export function Latex({ children, className, displayMode = false, size = 'md' }:
     xl: 'text-xl'
   }
 
-  // For inline math, use inline-flex to ensure it stays on one line
-  // For display mode, use block with proper centering
   return (
     <span
+      ref={containerRef}
       className={cn(
         displayMode 
-          ? 'block my-2 text-center overflow-x-auto w-full' 
+          ? 'block my-2 text-center overflow-x-auto w-full katex-display' 
           : 'inline-flex items-baseline align-middle',
         sizeClasses[size],
         className
       )}
-      dangerouslySetInnerHTML={{ __html: renderedHtml }}
     />
   )
 }

@@ -121,9 +121,56 @@
   }
 }
 
+/* KaTeX Font Faces - loaded from public/fonts */
+@font-face {
+  font-family: 'KaTeX_Main';
+  src: url('/fonts/KaTeX_Main-Regular.woff2') format('woff2'), url('/fonts/KaTeX_Main-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'KaTeX_Math';
+  src: url('/fonts/KaTeX_Math-Italic.woff2') format('woff2'), url('/fonts/KaTeX_Math-Italic.woff') format('woff');
+  font-weight: normal;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'KaTeX_Size1';
+  src: url('/fonts/KaTeX_Size1-Regular.woff2') format('woff2'), url('/fonts/KaTeX_Size1-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'KaTeX_Size2';
+  src: url('/fonts/KaTeX_Size2-Regular.woff2') format('woff2'), url('/fonts/KaTeX_Size2-Regular.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
 /* KaTeX Math Rendering - Ensure proper display */
 .katex {
   font-size: 1.1em !important;
+  font-family: KaTeX_Main, 'Times New Roman', serif;
+  line-height: 1.2;
+  text-indent: 0;
+  text-rendering: auto;
+}
+
+/* Force KaTeX fonts to load */
+.katex * {
+  font-family: inherit;
+}
+
+/* Ensure math symbols render correctly */
+.katex .mord, .katex .mbin, .katex .mrel, .katex .mopen, .katex .mclose {
+  font-family: KaTeX_Main, 'Times New Roman', serif !important;
+}
+
+.katex .mspace {
+  display: inline-block;
 }
 
 .katex-display {
@@ -143,7 +190,24 @@
 
 /* Ensure math containers don't break lines unexpectedly */
 span.katex {
+  display: inline-flex !important;
+  align-items: baseline;
+  white-space: nowrap;
+}
+
+/* Fix for inline math display */
+.katex-html {
   display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: baseline;
+}
+
+/* Ensure base elements stay inline */
+.katex .base {
+  display: inline-flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
   align-items: baseline;
 }
 
