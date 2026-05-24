@@ -16,7 +16,9 @@ import {
   GraduationCap,
   Target,
   Lightbulb,
-  CheckCircle2
+  CheckCircle2,
+  FileText,
+  Download
 } from 'lucide-react'
 import { Chapter1 } from '@/components/chapters/chapter-1'
 import { Chapter2 } from '@/components/chapters/chapter-2'
@@ -24,6 +26,7 @@ import { Chapter3 } from '@/components/chapters/chapter-3'
 import { Chapter4 } from '@/components/chapters/chapter-4'
 import { Chapter5 } from '@/components/chapters/chapter-5'
 import { Chapter6 } from '@/components/chapters/chapter-6'
+import { ReviewSheet } from '@/components/review-sheet'
 
 const chapters = [
   {
@@ -32,7 +35,7 @@ const chapters = [
     subtitle: "Arrangements, Permutations, Combinaisons",
     description: "Apprendre à compter les objets selon différentes dispositions",
     icon: Calculator,
-    pages: 12,
+    pages: 9,
     color: "bg-amber-500",
     topics: ["Arrangements avec/sans répétition", "Permutations", "Combinaisons", "Propriétés"]
   },
@@ -52,7 +55,7 @@ const chapters = [
     subtitle: "Fondements et Définitions",
     description: "Comprendre les bases de la théorie des probabilités",
     icon: Dice5,
-    pages: 10,
+    pages: 6,
     color: "bg-blue-500",
     topics: ["Épreuve aléatoire", "Tribu et Événements", "Probabilité", "Cas fini"]
   },
@@ -62,7 +65,7 @@ const chapters = [
     subtitle: "Probabilités Conditionnelles",
     description: "Calculer des probabilités avec des informations supplémentaires",
     icon: TrendingUp,
-    pages: 6,
+    pages: 5,
     color: "bg-purple-500",
     topics: ["Probabilité conditionnelle", "Théorème de Bayes", "Indépendance"]
   },
@@ -72,7 +75,7 @@ const chapters = [
     subtitle: "Discrètes et Continues",
     description: "Étudier les variables aléatoires et leurs propriétés",
     icon: BarChart3,
-    pages: 12,
+    pages: 6,
     color: "bg-rose-500",
     topics: ["V.A. discrètes", "V.A. continues", "Espérance", "Variance"]
   },
@@ -82,7 +85,7 @@ const chapters = [
     subtitle: "Distributions Classiques",
     description: "Maîtriser les lois de probabilité courantes",
     icon: BookOpen,
-    pages: 10,
+    pages: 6,
     color: "bg-cyan-500",
     topics: ["Bernoulli", "Binomiale", "Poisson", "Normale", "Exponentielle"]
   }
@@ -90,6 +93,7 @@ const chapters = [
 
 export default function Home() {
   const [currentChapter, setCurrentChapter] = useState<number | null>(null)
+  const [showReviewSheet, setShowReviewSheet] = useState(false)
   const [completedPages, setCompletedPages] = useState<Record<number, number[]>>({})
 
   const markPageCompleted = (chapterId: number, pageIndex: number) => {
@@ -104,6 +108,12 @@ export default function Home() {
     return Math.round((completed / totalPages) * 100)
   }
 
+  // Show Review Sheet
+  if (showReviewSheet) {
+    return <ReviewSheet onBack={() => setShowReviewSheet(false)} />
+  }
+
+  // Show Chapter Content
   if (currentChapter !== null) {
     const chapterComponents: Record<number, React.ReactNode> = {
       1: <Chapter1 onBack={() => setCurrentChapter(null)} onPageComplete={(idx) => markPageCompleted(1, idx)} completedPages={completedPages[1] || []} />,
@@ -117,24 +127,56 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-slate-100 flex flex-col">
       {/* Header */}
       <header className="bg-white border-b shadow-sm">
         <div className="max-w-7xl mx-auto px-4 py-6">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl shadow-lg">
-              <GraduationCap className="w-8 h-8 text-white" />
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-4">
+              <div className="p-3 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl shadow-lg">
+                <GraduationCap className="w-8 h-8 text-white" />
+              </div>
+              <div>
+                <h1 className="text-2xl font-bold text-slate-900">Les Probabilités</h1>
+                <p className="text-slate-600">ENSA 2ème année - Cours Complet</p>
+              </div>
             </div>
-            <div>
-              <h1 className="text-2xl font-bold text-slate-900">Les Probabilités</h1>
-              <p className="text-slate-600">ENSA 2ème année - Cours Complet</p>
-            </div>
+            <Button 
+              onClick={() => setShowReviewSheet(true)}
+              className="bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-700 hover:to-violet-700 text-white shadow-lg"
+            >
+              <FileText className="w-5 h-5 mr-2" />
+              Fiche de Révision
+            </Button>
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 py-8">
+      <main className="flex-grow max-w-7xl mx-auto px-4 py-8">
+        {/* Review Sheet Banner */}
+        <div className="bg-gradient-to-r from-purple-600 to-violet-600 rounded-2xl p-6 mb-8 text-white shadow-xl">
+          <div className="flex items-center justify-between">
+            <div className="flex items-start gap-4">
+              <FileText className="w-10 h-10 flex-shrink-0 mt-1" />
+              <div>
+                <h2 className="text-xl font-bold mb-2">📋 Fiche de Révision Complète</h2>
+                <p className="text-purple-100">
+                  Toutes les formules essentielles réunies sur une seule page. Parfait pour réviser avant l'examen !
+                </p>
+              </div>
+            </div>
+            <Button 
+              size="lg"
+              onClick={() => setShowReviewSheet(true)}
+              className="bg-white text-purple-700 hover:bg-purple-50"
+            >
+              <Download className="w-5 h-5 mr-2" />
+              Accéder à la Fiche
+            </Button>
+          </div>
+        </div>
+
         {/* Introduction Banner */}
         <div className="bg-gradient-to-r from-amber-500 to-orange-500 rounded-2xl p-6 mb-8 text-white shadow-xl">
           <div className="flex items-start gap-4">
@@ -150,14 +192,14 @@ export default function Home() {
         </div>
 
         {/* Features */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
           <div className="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm border">
             <div className="p-2 bg-amber-100 rounded-lg">
               <Lightbulb className="w-5 h-5 text-amber-600" />
             </div>
             <div>
-              <h3 className="font-semibold text-slate-800">Explications Détaillées</h3>
-              <p className="text-sm text-slate-600">Chaque concept expliqué mot par mot</p>
+              <h3 className="font-semibold text-slate-800">Explications</h3>
+              <p className="text-sm text-slate-600">Mot par mot</p>
             </div>
           </div>
           <div className="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm border">
@@ -165,8 +207,8 @@ export default function Home() {
               <CheckCircle2 className="w-5 h-5 text-emerald-600" />
             </div>
             <div>
-              <h3 className="font-semibold text-slate-800">Exemples Concrets</h3>
-              <p className="text-sm text-slate-600">Des applications pratiques</p>
+              <h3 className="font-semibold text-slate-800">Exemples</h3>
+              <p className="text-sm text-slate-600">Applications pratiques</p>
             </div>
           </div>
           <div className="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm border">
@@ -174,8 +216,17 @@ export default function Home() {
               <BookOpen className="w-5 h-5 text-blue-600" />
             </div>
             <div>
-              <h3 className="font-semibold text-slate-800">Exercices Corrigés</h3>
-              <p className="text-sm text-slate-600">Testez vos connaissances</p>
+              <h3 className="font-semibold text-slate-800">Exercices</h3>
+              <p className="text-sm text-slate-600">Avec corrigés</p>
+            </div>
+          </div>
+          <div className="bg-white rounded-xl p-4 flex items-center gap-3 shadow-sm border">
+            <div className="p-2 bg-purple-100 rounded-lg">
+              <FileText className="w-5 h-5 text-purple-600" />
+            </div>
+            <div>
+              <h3 className="font-semibold text-slate-800">Formules</h3>
+              <p className="text-sm text-slate-600">Style LaTeX</p>
             </div>
           </div>
         </div>
@@ -258,7 +309,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="bg-white border-t mt-auto py-4">
+      <footer className="bg-white border-t py-4 mt-auto">
         <div className="max-w-7xl mx-auto px-4 text-center text-sm text-slate-600">
           Cours de Probabilités - ENSA Agadir - Prof. Ghizlane Lakhnati - 2019-2020
         </div>
