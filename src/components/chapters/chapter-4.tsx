@@ -172,7 +172,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
                 Probabilité qu'un élève aime le football <strong>sachant que c'est un garçon</strong> ?
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p><M>{`P(\\text{aime le football} \\mid \\text{garçon}) = \\frac{12}{18} = \\frac{2}{3}`}</M></p>
+                <p>P(aime le football | garçon) <M>{`= \\frac{12}{18} = \\frac{2}{3}`}</M></p>
                 <p className="text-sm text-slate-600 mt-2">
                   On restreint l'univers aux 18 garçons.
                 </p>
@@ -230,7 +230,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
                 <p><strong>Solution :</strong></p>
-                <p><M>{`P(\\text{2 six} \\mid \\text{dé blanc} = 6) = \\frac{P(\\text{les deux sont 6})}{P(\\text{dé blanc} = 6)}`}</M></p>
+                <p>P(2 six | dé blanc = 6) <M>{`= \\frac{P(\\text{les deux sont 6})}{P(\\text{dé blanc} = 6)}`}</M></p>
                 <p className="mt-2"><M>{`= \\frac{1/36}{1/6} = \\frac{1}{6}`}</M></p>
                 <p className="text-sm text-slate-600 mt-2">
                   Sachant que le dé blanc est 6, il suffit que le dé rouge soit aussi 6 (probabilité 1/6).
@@ -279,7 +279,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
         <TabsContent value="explication" className="space-y-4 mt-4">
           <DefinitionBox 
             title="Partition"
-            formula="\\bigcup_{n \\geq 1} B_n = \\Omega \\quad \\text{et} \\quad B_i \\cap B_j = \\emptyset \\ (i \\neq j)"
+            formula="\\bigcup_{n \\geq 1} B_n = \\Omega,\\quad B_i \\cap B_j = \\emptyset\\ (i \\neq j)"
             explanation="Une suite (Bn)n≥1 d'événements est une partition de Ω si les Bn sont 2 à 2 disjoints et leur réunion est Ω."
           />
 
@@ -373,9 +373,9 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
                 Quelle est la probabilité d'être malade si le test est positif ?
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
-                <p><M>{`P(\\text{Malade} \\mid \\text{Positif}) = \\frac{P(\\text{Positif} \\mid \\text{Malade})P(\\text{Malade})}{P(\\text{Positif})}`}</M></p>
-                <p className="mt-2"><M>{`P(\\text{Positif}) = 0.99 \\times 0.01 + 0.05 \\times 0.99 = 0.0099 + 0.0495 = 0.0594`}</M></p>
-                <p className="mt-1"><M>{`P(\\text{Malade} \\mid \\text{Positif}) = \\frac{0.0099}{0.0594} \\approx 16.7\\%`}</M></p>
+                <p>P(Malade | Positif) <M>{`= \\frac{P(\\text{Positif} \\mid \\text{Malade})P(\\text{Malade})}{P(\\text{Positif})}`}</M></p>
+                <p className="mt-2">P(Positif) <M>{`= 0.99 \\times 0.01 + 0.05 \\times 0.99 = 0.0099 + 0.0495 = 0.0594`}</M></p>
+                <p className="mt-1">P(Malade | Positif) <M>{`= \\frac{0.0099}{0.0594} \\approx 16.7\\%`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -444,7 +444,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
                 <p><M>{`P(A) = \\frac{1}{2},\\ P(B) = \\frac{1}{2}`}</M></p>
-                <p><M>{`P(A \\cap B) = P(\\text{Pile puis Face}) = \\frac{1}{4} = P(A) \\times P(B)`}</M></p>
+                <p><M>{`P(A \\cap B) = \\frac{1}{4} = P(A) \\times P(B)`}</M> <span className="text-slate-600">(Pile puis Face)</span></p>
                 <p className="font-semibold mt-2">→ A et B sont indépendants</p>
               </div>
             </CardContent>

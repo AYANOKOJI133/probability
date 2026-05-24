@@ -212,7 +212,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
         <TabsContent value="explication" className="space-y-4 mt-4">
           <DefinitionBox 
             title="Variable Aléatoire Discrète"
-            formula="P(X = x_i) = p_i \\quad \\text{avec} \\quad \\sum p_i = 1"
+            formula="P(X = x_i) = p_i,\\quad \\sum p_i = 1"
             explanation="Une variable aléatoire est discrète si elle ne prend que des valeurs isolées (discontinues). Elle est caractérisée par sa loi de probabilité."
           />
         </TabsContent>
@@ -413,8 +413,8 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
         <TabsContent value="explication" className="space-y-4 mt-4">
           <DefinitionBox 
             title="Espérance Mathématique"
-            formula="E(X) = \\sum p_i x_i \\quad \\text{(discrète)}, \\quad E(X) = \\int t \\cdot f(t)\\,dt \\quad \\text{(continue)}"
-            explanation="L'espérance d'une variable aléatoire correspond à la moyenne des valeurs possibles pondérées par leurs probabilités."
+            formula="E(X) = \\sum p_i x_i"
+            explanation="L'espérance d'une variable aléatoire correspond à la moyenne des valeurs possibles pondérées par leurs probabilités. Pour une variable continue: E(X) = \int t \cdot f(t)\,dt."
           />
 
           <Card className="border-amber-200 bg-amber-50">
@@ -486,7 +486,8 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
             explanation="La variance mesure la dispersion autour de la moyenne."
           />
 
-          <Equation>{`\\sigma(X) = \\sqrt{V(X)} \\quad \\text{(écart-type)}`}</Equation>
+          <Equation>{`\sigma(X) = \sqrt{V(X)}`}</Equation>
+          <p className="text-center text-sm text-slate-600 mt-1">(écart-type)</p>
 
           <Card className="border-amber-200 bg-amber-50">
             <CardContent className="pt-4">

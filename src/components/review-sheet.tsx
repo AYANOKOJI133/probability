@@ -136,7 +136,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                         {`P_n = n!`}
                       </Formula>
                       <Formula title="Avec répétition">
-                        {`P_n^{(n_1, n_2, \\ldots)} = \\frac{n!}{n_1! \\times n_2! \\times \\cdots}`}
+                        {`P_n^{(n_1, n_2, \\ldots)} = \\frac{n!}{n_1! \\times n_2! \\times \\ldots}`}
                       </Formula>
                       <p className="text-sm text-slate-600">
                         <strong>Rappel :</strong> <M>{`0! = 1`}</M>
@@ -222,10 +222,10 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                         {`|A \\times B| = |A| \\times |B|`}
                       </Formula>
                       <Formula title="Généralisé">
-                        {`|A_1 \\times A_2 \\times \\cdots \\times A_n| = \\prod_{i=1}^{n} |A_i|`}
+                        {`|A_1 \\times A_2 \\times \\ldots \\times A_n| = \\prod_{i=1}^{n} |A_i|`}
                       </Formula>
                       <Formula title="Ensemble des parties">
-                        {`|P(E)| = 2^n \\quad \\text{ où } n = |E|`}
+                        {`|P(E)| = 2^n`}
                       </Formula>
                     </CardContent>
                   </Card>
@@ -297,8 +297,9 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                   </CardHeader>
                   <CardContent className="pt-3">
                     <Formula title="Si tous les résultats sont équiprobables">
-                      {`P(A) = \\frac{|A|}{|\\Omega|} = \\frac{\\text{cas favorables}}{\\text{cas possibles}}`}
+                      {`P(A) = \\frac{|A|}{|\\Omega|}`}
                     </Formula>
+                    <p className="text-sm text-slate-600 mt-1">où n = |E|, P(A) = (cas favorables) / (cas possibles)</p>
                   </CardContent>
                 </Card>
               </CardContent>
@@ -405,8 +406,9 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                         Prend toutes les valeurs dans un intervalle
                       </p>
                       <Formula title="Densité f(x)">
-                        {`f(x) \\geq 0 \\text{ et } \\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1`}
+                        {`f(x) \\geq 0`}
                       </Formula>
+                      <p className="text-sm text-slate-600 mt-1">et <M>{`\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1`}</M></p>
                       <Formula title="Espérance">
                         {`E(X) = \\int_{-\\infty}^{+\\infty} x \\cdot f(x)\\,dx`}
                       </Formula>

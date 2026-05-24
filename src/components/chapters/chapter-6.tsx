@@ -186,7 +186,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               </Button>
               {showSolution?.ex6_0 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><M>{`p = P(\\text{As}) = \\frac{4}{32} = \\frac{1}{8}`}</M></p>
+                  <p className="text-emerald-800">p = P(As) <M>{`= \\frac{4}{32} = \\frac{1}{8}`}</M></p>
                   <p className="mt-1"><strong><M>{`E(X) = \\frac{1}{8} = 0.125`}</M></strong></p>
                   <p><strong><M>{`V(X) = \\frac{1}{8} \\times \\frac{7}{8} = \\frac{7}{64} \\approx 0.109`}</M></strong></p>
                 </div>
@@ -234,7 +234,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
                 On lance une pièce n fois. X = nombre de piles obtenus.
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
-                <p>Si <M>{`p = P(\\text{Pile})`}</M>, alors <M>{`X \\sim B(n, p)`}</M></p>
+                <p>Si p = P(Pile), alors <M>{`X \\sim B(n, p)`}</M></p>
                 <p className="mt-2">Pour n=5, p=0.5 :</p>
                 <p><M>{`P(X=3) = \\binom{5}{3} (0.5)^3 (0.5)^2 = 10 \\times 0.03125 = 0.3125`}</M></p>
               </div>
@@ -301,7 +301,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
                 On lance une pièce jusqu'à obtenir Pile. X = nombre de lancers nécessaires.
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>Si <M>{`p = P(\\text{Pile}) = 0.5`}</M>, alors <M>{`X \\sim G(0.5)`}</M></p>
+                <p>Si p = P(Pile) = 0.5, alors <M>{`X \\sim G(0.5)`}</M></p>
                 <p className="mt-2"><M>{`E(X) = \\frac{1}{0.5} = 2`}</M> lancers en moyenne</p>
                 <p className="mt-1"><M>{`P(X=1) = 0.5,\\ P(X=2) = 0.25,\\ P(X=3) = 0.125...`}</M></p>
               </div>

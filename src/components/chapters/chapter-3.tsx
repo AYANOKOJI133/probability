@@ -245,7 +245,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
 
             <DefinitionBox 
               title="2. Univers Ω"
-              formula="\\Omega = \\{\\text{tous les résultats possibles}\\}"
+              formula="\\Omega = \\{\\omega_1, \\omega_2, \\ldots\\}"
               explanation="L'ensemble des résultats est appelé ensemble des états du monde ou univers, généralement noté Ω."
             />
           </div>
@@ -263,7 +263,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               </div>
               <div className="bg-white rounded-lg p-3 border">
                 <p className="font-medium">Jeter une pièce :</p>
-                <Equation>{`\\Omega = \\{P, F\\} \\text{ (Pile, Face)}`}</Equation>
+                <p><M>{`\\Omega = \\{P, F\\}`}</M> <span className="text-slate-600">(Pile, Face)</span></p>
               </div>
               <div className="bg-white rounded-lg p-3 border">
                 <p className="font-medium">Jeter une pièce n fois :</p>
@@ -329,8 +329,8 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
             <CardContent className="pt-4 space-y-4">
               <div className="bg-slate-50 rounded-lg p-4 border space-y-3">
                 <p className="font-mono"><M>{`1.\\ \\emptyset \\in \\mathcal{A}`}</M></p>
-                <p className="font-mono"><M>{`2.\\ \\text{Si } A \\in \\mathcal{A} \\text{ alors } \\bar{A} \\in \\mathcal{A}`}</M></p>
-                <p className="font-mono"><M>{`3.\\ \\text{Si } A_n \\in \\mathcal{A}, n \\in \\mathbb{N} \\text{ alors } \\bigcup_{n\\in\\mathbb{N}} A_n \\in \\mathcal{A}`}</M></p>
+                <p className="font-mono"><M>{`2.\\ A \\in \\mathcal{A} \\Rightarrow \\bar{A} \\in \\mathcal{A}`}</M></p>
+                <p className="font-mono"><M>{`3.\\ A_n \\in \\mathcal{A} \\Rightarrow \\bigcup_{n\\in\\mathbb{N}} A_n \\in \\mathcal{A}`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -339,7 +339,8 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
             <PropertyBox title="Événement" formula="A \\in \\mathcal{A}" />
             <PropertyBox title="Événement Impossible" formula="\\emptyset" />
             <PropertyBox title="Événement Certain" formula="\\Omega" />
-            <PropertyBox title="Événement Élémentaire" formula="\\{\\omega\\} \\text{ (une seule éventualité)}" />
+            <PropertyBox title="Événement Élémentaire" formula="\\{\\omega\\}" />
+                <p className="text-sm text-slate-600 text-center mt-1">(une seule éventualité)</p>
           </div>
         </TabsContent>
 
@@ -408,7 +409,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
             <CardContent className="pt-4 space-y-4">
               <div className="bg-slate-50 rounded-lg p-4 border space-y-3">
                 <p><M>{`1.\\ P(\\Omega) = 1`}</M></p>
-                <p><M>{`2.\\ \\text{Si } A_n \\in \\mathcal{A} \\text{ avec } A_i \\cap A_j = \\emptyset\\ (i \\neq j)`}</M></p>
+                <p><M>{`2.\\ A_n \\in \\mathcal{A}`}</M> avec <M>{`A_i \\cap A_j = \\emptyset\\ (i \\neq j)`}</M></p>
                 <Equation>{`P\\left(\\bigcup_{n \\geq 1} A_n\\right) = \\sum_{n \\geq 1} P(A_n)`}</Equation>
               </div>
               <div className="bg-amber-50 rounded-lg p-3 border border-amber-200">
@@ -426,8 +427,8 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               <CardTitle className="text-lg text-emerald-800">Exemple : Dé Équilibré</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="text-slate-700">Pour un dé équilibré : <M>{`P(\\{1\\}) = P(\\{2\\}) = \\cdots = P(\\{6\\}) = \\frac{1}{6}`}</M></p>
-              <p className="text-slate-700 mt-2"><M>{`P(\\text{"nombre pair"}) = P(\\{2, 4, 6\\}) = \\frac{3}{6} = \\frac{1}{2}`}</M></p>
+              <p className="text-slate-700">Pour un dé équilibré : <M>{`P(\\{1\\}) = P(\\{2\\}) = \\ldots = P(\\{6\\}) = \\frac{1}{6}`}</M></p>
+              <p className="text-slate-700 mt-2">P(nombre pair) <M>{`= P(\\{2, 4, 6\\}) = \\frac{3}{6} = \\frac{1}{2}`}</M></p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -542,8 +543,8 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
         <TabsContent value="explication" className="space-y-4 mt-4">
           <DefinitionBox 
             title="Cas Fini et Équiprobabilité"
-            formula="P(A) = \\frac{|A|}{|\\Omega|} = \\frac{\\text{cas favorables}}{\\text{cas possibles}}"
-            explanation="Dans le cas où tous les singletons ont la même probabilité, on dit qu'il y a équiprobabilité."
+            formula="P(A) = \\frac{|A|}{|\\Omega|}"
+            explanation="Dans le cas où tous les singletons ont la même probabilité, on dit qu'il y a équiprobabilité. P(A) = (cas favorables) / (cas possibles)."
           />
 
           <Card className="border-slate-200">
