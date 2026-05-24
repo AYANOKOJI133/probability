@@ -1,11 +1,8 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useMemo } from 'react'
 import katex from 'katex'
 import { cn } from '@/lib/utils'
-
-// Import KaTeX CSS
-import 'katex/dist/katex.min.css'
 
 interface LatexProps {
   children: string
@@ -18,23 +15,27 @@ interface LatexProps {
 export function Latex({ children, className, displayMode = false, size = 'md' }: LatexProps) {
   const containerRef = useRef<HTMLSpanElement>(null)
 
-  useEffect(() => {
-    if (containerRef.current) {
-      try {
-        katex.render(children, containerRef.current, {
-          displayMode,
-          throwOnError: false,
-          trust: true,
-          strict: false,
-        })
-      } catch (error) {
-        console.error('KaTeX rendering error:', error)
-        if (containerRef.current) {
-          containerRef.current.textContent = children
-        }
-      }
+  // Memoize the rendered HTML to prevent unnecessary re-renders
+  const renderedHtml = useMemo(() => {
+    try {
+      return katex.renderToString(children, {
+        displayMode,
+        throwOnError: false,
+        trust: true,
+        strict: false,
+        output: 'html',
+      })
+    } catch (error) {
+      console.error('KaTeX rendering error:', error)
+      return children
     }
   }, [children, displayMode])
+
+  useEffect(() => {
+    if (containerRef.current && renderedHtml) {
+      containerRef.current.innerHTML = renderedHtml
+    }
+  }, [renderedHtml])
 
   const sizeClasses = {
     sm: 'text-sm',
@@ -47,10 +48,11 @@ export function Latex({ children, className, displayMode = false, size = 'md' }:
     <span
       ref={containerRef}
       className={cn(
-        displayMode ? 'block my-2' : 'inline',
+        displayMode ? 'block my-2 text-center overflow-x-auto' : 'inline align-middle',
         sizeClasses[size],
         className
       )}
+      dangerouslySetInnerHTML={{ __html: renderedHtml }}
     />
   )
 }
