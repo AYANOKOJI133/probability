@@ -120,3 +120,40 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* KaTeX Math Rendering - Ensure proper display */
+.katex {
+  font-size: 1.1em !important;
+}
+
+.katex-display {
+  margin: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.katex-display > .katex {
+  white-space: normal;
+}
+
+/* Inline math should stay on one line */
+.katex-html {
+  white-space: nowrap;
+}
+
+/* Ensure math containers don't break lines unexpectedly */
+span.katex {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* Fix for display mode formulas */
+.katex-display {
+  display: block;
+  text-align: center;
+}
+
+/* Ensure proper spacing in formula boxes */
+.formula-container .katex {
+  font-size: 1.2em !important;
+}

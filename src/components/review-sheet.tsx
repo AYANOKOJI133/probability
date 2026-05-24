@@ -486,7 +486,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                     </CardHeader>
                     <CardContent className="pt-3">
                       <p className="text-sm text-slate-600 mb-2">
-                        <M>{`X \\in \\{0, 1\\}`}</M> : P(X=1) = p, P(X=0) = q = 1−p
+                        <M>{`X \\in \\{0, 1\\}`}</M> : <M>{`P(X=1) = p,\\ P(X=0) = q = 1-p`}</M>
                       </p>
                       <div className="grid grid-cols-3 gap-2 text-center">
                         <div className="bg-slate-50 rounded p-2">
@@ -498,7 +498,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                           <div className="font-semibold"><M>{`pq`}</M></div>
                         </div>
                         <div className="bg-slate-50 rounded p-2">
-                          <div className="text-xs text-slate-500">σ(X)</div>
+                          <div className="text-xs text-slate-500"><M>{`\\sigma(X)`}</M></div>
                           <div className="font-semibold"><M>{`\\sqrt{pq}`}</M></div>
                         </div>
                       </div>
@@ -526,7 +526,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                           <div className="font-semibold"><M>{`npq`}</M></div>
                         </div>
                         <div className="bg-slate-50 rounded p-2">
-                          <div className="text-xs text-slate-500">σ(X)</div>
+                          <div className="text-xs text-slate-500"><M>{`\\sigma(X)`}</M></div>
                           <div className="font-semibold"><M>{`\\sqrt{npq}`}</M></div>
                         </div>
                       </div>
@@ -554,7 +554,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                           <div className="font-semibold"><M>{`\\frac{q}{p^2}`}</M></div>
                         </div>
                         <div className="bg-slate-50 rounded p-2">
-                          <div className="text-xs text-slate-500">σ(X)</div>
+                          <div className="text-xs text-slate-500"><M>{`\\sigma(X)`}</M></div>
                           <div className="font-semibold"><M>{`\\frac{\\sqrt{q}}{p}`}</M></div>
                         </div>
                       </div>
@@ -582,7 +582,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                           <div className="font-semibold"><M>{`\\lambda`}</M></div>
                         </div>
                         <div className="bg-slate-50 rounded p-2">
-                          <div className="text-xs text-slate-500">σ(X)</div>
+                          <div className="text-xs text-slate-500"><M>{`\\sigma(X)`}</M></div>
                           <div className="font-semibold"><M>{`\\sqrt{\\lambda}`}</M></div>
                         </div>
                       </div>
@@ -641,7 +641,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                           <div className="font-semibold"><M>{`\\sigma^2`}</M></div>
                         </div>
                         <div className="bg-slate-50 rounded p-2">
-                          <div className="text-xs text-slate-500">σ(X)</div>
+                          <div className="text-xs text-slate-500"><M>{`\\sigma(X)`}</M></div>
                           <div className="font-semibold"><M>{`\\sigma`}</M></div>
                         </div>
                       </div>
@@ -688,7 +688,7 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                             <th className="text-left py-2 px-2">Loi</th>
                             <th className="text-center py-2 px-2">E(X)</th>
                             <th className="text-center py-2 px-2">V(X)</th>
-                            <th className="text-center py-2 px-2">σ(X)</th>
+                            <th className="text-center py-2 px-2"><M>{`\\sigma(X)`}</M></th>
                             <th className="text-left py-2 px-2">Application</th>
                           </tr>
                         </thead>

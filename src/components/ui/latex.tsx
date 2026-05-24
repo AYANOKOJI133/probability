@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useMemo } from 'react'
+import { useMemo } from 'react'
 import katex from 'katex'
 import { cn } from '@/lib/utils'
 
@@ -13,10 +13,9 @@ interface LatexProps {
 
 // Main LaTeX component for rendering math
 export function Latex({ children, className, displayMode = false, size = 'md' }: LatexProps) {
-  const containerRef = useRef<HTMLSpanElement>(null)
-
   // Memoize the rendered HTML to prevent unnecessary re-renders
   const renderedHtml = useMemo(() => {
+    if (!children) return ''
     try {
       return katex.renderToString(children, {
         displayMode,
@@ -26,16 +25,10 @@ export function Latex({ children, className, displayMode = false, size = 'md' }:
         output: 'html',
       })
     } catch (error) {
-      console.error('KaTeX rendering error:', error)
+      console.error('KaTeX rendering error:', error, 'for input:', children)
       return children
     }
   }, [children, displayMode])
-
-  useEffect(() => {
-    if (containerRef.current && renderedHtml) {
-      containerRef.current.innerHTML = renderedHtml
-    }
-  }, [renderedHtml])
 
   const sizeClasses = {
     sm: 'text-sm',
@@ -44,11 +37,14 @@ export function Latex({ children, className, displayMode = false, size = 'md' }:
     xl: 'text-xl'
   }
 
+  // For inline math, use inline-flex to ensure it stays on one line
+  // For display mode, use block with proper centering
   return (
     <span
-      ref={containerRef}
       className={cn(
-        displayMode ? 'block my-2 text-center overflow-x-auto' : 'inline align-middle',
+        displayMode 
+          ? 'block my-2 text-center overflow-x-auto w-full' 
+          : 'inline-flex items-baseline align-middle',
         sizeClasses[size],
         className
       )}
@@ -89,16 +85,18 @@ export function Formula({ children, title, className }: { children: string; titl
 }
 
 // Definition box with formula
-export function DefinitionBox({ title, formula, explanation }: { title: string; formula: string; explanation?: string }) {
+export function DefinitionBox({ title, formula, explanation }: { title: string; formula: string; explanation?: React.ReactNode }) {
   return (
     <div className="my-4 bg-blue-50 border-2 border-blue-200 rounded-xl overflow-hidden">
       <div className="bg-blue-100 px-4 py-2 border-b border-blue-200">
         <h4 className="font-semibold text-blue-800">{title}</h4>
       </div>
       <div className="p-4">
-        <div className="text-center mb-2 overflow-x-auto">
-          <Latex displayMode size="lg">{formula}</Latex>
-        </div>
+        {formula && (
+          <div className="text-center mb-2 overflow-x-auto">
+            <Latex displayMode size="lg">{formula}</Latex>
+          </div>
+        )}
         {explanation && (
           <p className="text-sm text-blue-700 mt-2">{explanation}</p>
         )}

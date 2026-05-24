@@ -414,7 +414,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
           <DefinitionBox 
             title="Espérance Mathématique"
             formula="E(X) = \\sum p_i x_i"
-            explanation="L'espérance d'une variable aléatoire correspond à la moyenne des valeurs possibles pondérées par leurs probabilités. Pour une variable continue: E(X) = \int t \cdot f(t)\,dt."
+            explanation={<>L'espérance d'une variable aléatoire correspond à la moyenne des valeurs possibles pondérées par leurs probabilités. Pour une variable continue: <M>{`E(X) = \\int t \\cdot f(t)\\,dt`}</M>.</>}
           />
 
           <Card className="border-amber-200 bg-amber-50">
@@ -521,7 +521,7 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               <CardTitle className="text-lg text-amber-800">Exercice</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="font-medium">Si <M>{`E(X) = 3`}</M> et <M>{`E(X^2) = 11`}</M>, calculer V(X) et σ(X).</p>
+              <p className="font-medium">Si <M>{`E(X) = 3`}</M> et <M>{`E(X^2) = 11`}</M>, calculer V(X) et <M>{`\\sigma(X)`}</M>.</p>
               <Button variant="outline" size="sm" className="mt-2" onClick={() => toggleSolution('ex5_5')}>
                 {showSolution?.ex5_5 ? 'Masquer' : 'Voir la solution'}
               </Button>
