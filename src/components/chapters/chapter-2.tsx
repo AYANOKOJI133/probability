@@ -161,8 +161,8 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
 
                 <DefinitionBox 
                   title="2. Cardinal d'un Ensemble"
-                  formula="\\text{card}(A) = |A|"
-                  explanation="Le cardinal de A est le nombre d'éléments de A."
+                  formula="|A| = \\text{nombre d'éléments de } A"
+                  explanation="Le cardinal de A est le nombre d'éléments de A. On note aussi card(A)."
                 />
 
                 <DefinitionBox 
@@ -188,7 +188,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
                 <p><strong>P(E) = </strong><M>{`\\{\\emptyset, \\{1\\}, \\{2\\}, \\{3\\}, \\{1,2\\}, \\{1,3\\}, \\{2,3\\}, \\{1,2,3\\}\\}`}</M></p>
                 <p className="mt-2"><strong>card(P(E)) = 8 = 2³</strong></p>
                 <p className="text-sm text-slate-600 mt-2">
-                  En général : <strong><M>{`\\text{card}(P(E)) = 2^n`}</M></strong> où <M>{`n = \\text{card}(E)`}</M>
+                  En général : <strong><M>{`|P(E)| = 2^n`}</M></strong> où <M>{`n = |E|`}</M>
                 </p>
               </div>
             </CardContent>
@@ -212,7 +212,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
                 {showSolution?.ex2_0 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                     <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`2^4 = 16`}</M> sous-ensembles</p>
-                    <p className="text-sm mt-2"><M>{`\\text{card}(E) = 4`}</M>, donc <M>{`\\text{card}(P(E)) = 2^4 = 16`}</M></p>
+                    <p className="text-sm mt-2"><M>{`|E| = 4`}</M>, donc <M>{`|P(E)| = 2^4 = 16`}</M></p>
                   </div>
                 )}
               </div>
@@ -240,13 +240,13 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
           </Alert>
 
           <div className="grid gap-3">
-            <PropertyBox title="Cardinal du Complémentaire" formula="\\text{card}(\\bar{A}) = \\text{card}(E) - \\text{card}(A)" />
+            <PropertyBox title="Cardinal du Complémentaire" formula="|\\bar{A}| = |E| - |A|" />
             
-            <PropertyBox title="Cardinal de l'Union" formula="\\text{card}(A \\cup B) = \\text{card}(A) + \\text{card}(B) - \\text{card}(A \\cap B)" />
+            <PropertyBox title="Cardinal de l'Union" formula="|A \\cup B| = |A| + |B| - |A \\cap B|" />
             
-            <PropertyBox title="Cardinal de la Différence" formula="\\text{card}(A \\cap \\bar{B}) = \\text{card}(A) - \\text{card}(A \\cap B)" />
+            <PropertyBox title="Cardinal de la Différence" formula="|A \\cap \\bar{B}| = |A| - |A \\cap B|" />
             
-            <PropertyBox title="Cardinal de l'Ensemble Vide" formula="\\text{card}(\\emptyset) = 0" />
+            <PropertyBox title="Cardinal de l'Ensemble Vide" formula="|\\emptyset| = 0" />
           </div>
         </TabsContent>
 
@@ -262,8 +262,8 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3 space-y-2 overflow-x-auto">
                 <p>Soit S = sport, M = musique</p>
-                <p><M>{`\\text{card}(S \\cup M) = \\text{card}(S) + \\text{card}(M) - \\text{card}(S \\cap M)`}</M></p>
-                <p><M>{`\\text{card}(S \\cup M) = 18 + 12 - 5 = 25`}</M></p>
+                <p><M>{`|S \\cup M| = |S| + |M| - |S \\cap M|`}</M></p>
+                <p><M>{`|S \\cup M| = 18 + 12 - 5 = 25`}</M></p>
                 <p>Élèves ne faisant rien = 30 − 25 = <strong>5 élèves</strong></p>
               </div>
             </CardContent>
@@ -316,7 +316,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
           />
 
           <Formula title="Formule du Cardinal">
-            {`\\text{card}(A \\times B) = \\text{card}(A) \\times \\text{card}(B)`}
+            {`|A \\times B| = |A| \\times |B|`}
           </Formula>
 
           <Card className="border-slate-200">
@@ -327,7 +327,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               <p className="text-slate-700">
                 Pour n ensembles <M>{`A_1, A_2, \\ldots, A_n`}</M> :
               </p>
-              <Equation>{`\\text{card}(A_1 \\times A_2 \\times \\cdots \\times A_n) = \\prod_{i=1}^{n} \\text{card}(A_i)`}</Equation>
+              <Equation>{`|A_1 \\times A_2 \\times \\cdots \\times A_n| = \\prod_{i=1}^{n} |A_i|`}</Equation>
             </CardContent>
           </Card>
         </TabsContent>
@@ -343,7 +343,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { 
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
                 <p><strong>A × B = </strong><M>{`\\{(1,a), (1,b), (1,c), (2,a), (2,b), (2,c)\\}`}</M></p>
-                <p className="mt-2"><strong><M>{`\\text{card}(A \\times B) = 2 \\times 3 = 6`}</M></strong></p>
+                <p className="mt-2"><strong><M>{`|A \\times B| = 2 \\times 3 = 6`}</M></strong></p>
               </div>
             </CardContent>
           </Card>

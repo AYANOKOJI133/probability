@@ -207,9 +207,9 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                       <CardTitle className="text-base">Cardinaux</CardTitle>
                     </CardHeader>
                     <CardContent className="pt-3 space-y-3">
-                      <PropertyBox title="Complémentaire" formula="\\text{card}(\\bar{A}) = \\text{card}(\\Omega) - \\text{card}(A)" />
-                      <PropertyBox title="Union" formula="\\text{card}(A \\cup B) = \\text{card}(A) + \\text{card}(B) - \\text{card}(A \\cap B)" />
-                      <PropertyBox title="Différence" formula="\\text{card}(A \\cap \\bar{B}) = \\text{card}(A) - \\text{card}(A \\cap B)" />
+                      <PropertyBox title="Complémentaire" formula="|\\bar{A}| = |\\Omega| - |A|" />
+                      <PropertyBox title="Union" formula="|A \\cup B| = |A| + |B| - |A \\cap B|" />
+                      <PropertyBox title="Différence" formula="|A \\cap \\bar{B}| = |A| - |A \\cap B|" />
                     </CardContent>
                   </Card>
 
@@ -219,13 +219,13 @@ export function ReviewSheet({ onBack }: ReviewSheetProps) {
                     </CardHeader>
                     <CardContent className="pt-3 space-y-3">
                       <Formula title="Cardinal du produit">
-                        {`\\text{card}(A \\times B) = \\text{card}(A) \\times \\text{card}(B)`}
+                        {`|A \\times B| = |A| \\times |B|`}
                       </Formula>
                       <Formula title="Généralisé">
-                        {`\\text{card}(A_1 \\times A_2 \\times \\cdots \\times A_n) = \\prod_{i=1}^{n} \\text{card}(A_i)`}
+                        {`|A_1 \\times A_2 \\times \\cdots \\times A_n| = \\prod_{i=1}^{n} |A_i|`}
                       </Formula>
                       <Formula title="Ensemble des parties">
-                        {`\\text{card}(P(E)) = 2^n \\quad \\text{où } n = \\text{card}(E)`}
+                        {`|P(E)| = 2^n \\quad \\text{ où } n = |E|`}
                       </Formula>
                     </CardContent>
                   </Card>
