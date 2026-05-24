@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ArrowLeft, ArrowRight, CheckCircle2, Lightbulb, BookOpen, Pencil } from 'lucide-react'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
+import { Latex, Equation, Formula, DefinitionBox, PropertyBox, M, D } from '@/components/ui/latex'
 
 interface Chapter6Props {
   onBack: () => void
@@ -129,7 +130,7 @@ export function Chapter6({ onBack, onPageComplete, completedPages }: Chapter6Pro
 }
 
 // Page 0: Loi de Bernoulli
-function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -140,34 +141,17 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-cyan-200 bg-cyan-50">
-            <AlertTitle className="text-cyan-800">Loi de Bernoulli B(p)</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Loi de Bernoulli B(p)"
+            formula="X \\sim B(p) : P(X=1) = p,\\ P(X=0) = 1-p"
+            explanation="Une variable aléatoire X suit une loi de Bernoulli si elle ne prend que les valeurs 1 (succès) et 0 (échec) avec les probabilités respectives p et q = 1−p."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                Une variable aléatoire X suit une <strong>loi de Bernoulli</strong> si elle ne prend que les valeurs 1 (succès) et 0 (échec) avec les probabilités respectives p et q = 1−p.
-              </p>
-              <div className="bg-gradient-to-r from-cyan-100 to-teal-100 rounded-lg p-4">
-                <p className="text-center font-mono">X ~ B(p) : P(X=1) = p, P(X=0) = 1−p</p>
-              </div>
-              <div className="grid md:grid-cols-3 gap-4 bg-slate-50 rounded-lg p-4 border">
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Espérance</p>
-                  <p className="font-mono text-lg"><strong>E(X) = p</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Variance</p>
-                  <p className="font-mono text-lg"><strong>V(X) = pq</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Écart-type</p>
-                  <p className="font-mono text-lg"><strong>σ(X) = √pq</strong></p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid md:grid-cols-3 gap-4">
+            <PropertyBox title="Espérance" formula="E(X) = p" />
+            <PropertyBox title="Variance" formula="V(X) = pq" />
+            <PropertyBox title="Écart-type" formula="\\sigma(X) = \\sqrt{pq}" />
+          </div>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -181,10 +165,10 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 X = nombre de boules rouges tirées.
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>P(X=1) = 2/5 = p (tirer une rouge)</p>
-                <p>P(X=0) = 3/5 = q (tirer une verte)</p>
-                <p className="mt-2 font-semibold">X ~ B(2/5)</p>
-                <p className="mt-2">E(X) = 0.4, V(X) = 0.4×0.6 = 0.24</p>
+                <p><M>{`P(X=1) = \\frac{2}{5} = p`}</M> (tirer une rouge)</p>
+                <p><M>{`P(X=0) = \\frac{3}{5} = q`}</M> (tirer une verte)</p>
+                <p className="mt-2 font-semibold"><M>{`X \\sim B\\left(\\frac{2}{5}\\right)`}</M></p>
+                <p className="mt-2"><M>{`E(X) = 0.4,\\ V(X) = 0.4 \\times 0.6 = 0.24`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -202,9 +186,9 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex6_0 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800">p = P(As) = 4/32 = 1/8</p>
-                  <p className="mt-1"><strong>E(X) = 1/8 = 0.125</strong></p>
-                  <p><strong>V(X) = (1/8)(7/8) = 7/64 ≈ 0.109</strong></p>
+                  <p className="text-emerald-800"><M>{`p = P(\\text{As}) = \\frac{4}{32} = \\frac{1}{8}`}</M></p>
+                  <p className="mt-1"><strong><M>{`E(X) = \\frac{1}{8} = 0.125`}</M></strong></p>
+                  <p><strong><M>{`V(X) = \\frac{1}{8} \\times \\frac{7}{8} = \\frac{7}{64} \\approx 0.109`}</M></strong></p>
                 </div>
               )}
             </CardContent>
@@ -216,7 +200,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 1: Loi Binomiale
-function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -227,34 +211,17 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-cyan-200 bg-cyan-50">
-            <AlertTitle className="text-cyan-800">Loi Binomiale B(n, p)</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Loi Binomiale B(n, p)"
+            formula="X \\sim B(n, p) : P(X=k) = \\binom{n}{k} p^k (1-p)^{n-k}"
+            explanation="X suit une loi binomiale si elle compte le nombre de succès parmi n épreuves de Bernoulli indépendantes."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                X suit une loi binomiale si elle compte le nombre de succès parmi n épreuves de Bernoulli indépendantes.
-              </p>
-              <div className="bg-gradient-to-r from-cyan-100 to-teal-100 rounded-lg p-4">
-                <p className="text-center font-mono">X ~ B(n, p) : P(X=k) = C<sub>n</sub><sup>k</sup> p<sup>k</sup> (1−p)<sup>n−k</sup></p>
-              </div>
-              <div className="grid md:grid-cols-3 gap-4 bg-slate-50 rounded-lg p-4 border">
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Espérance</p>
-                  <p className="font-mono text-lg"><strong>E(X) = np</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Variance</p>
-                  <p className="font-mono text-lg"><strong>V(X) = npq</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Écart-type</p>
-                  <p className="font-mono text-lg"><strong>σ(X) = √npq</strong></p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid md:grid-cols-3 gap-4">
+            <PropertyBox title="Espérance" formula="E(X) = np" />
+            <PropertyBox title="Variance" formula="V(X) = npq" />
+            <PropertyBox title="Écart-type" formula="\\sigma(X) = \\sqrt{npq}" />
+          </div>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -266,9 +233,10 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <p className="text-slate-700">
                 On lance une pièce n fois. X = nombre de piles obtenus.
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>Si p = P(Pile), alors X ~ B(n, p)</p>
-                <p className="mt-2">Pour n=5, p=0.5 : P(X=3) = C<sub>5</sub><sup>3</sup> (0.5)³ (0.5)² = 10 × 0.03125 = 0.3125</p>
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
+                <p>Si <M>{`p = P(\\text{Pile})`}</M>, alors <M>{`X \\sim B(n, p)`}</M></p>
+                <p className="mt-2">Pour n=5, p=0.5 :</p>
+                <p><M>{`P(X=3) = \\binom{5}{3} (0.5)^3 (0.5)^2 = 10 \\times 0.03125 = 0.3125`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -286,8 +254,8 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex6_1 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800">X ~ B(10, 0.25)</p>
-                  <p className="mt-1"><strong>P(X=3) = C₁₀³ (0.25)³ (0.75)⁷ ≈ 0.25</strong></p>
+                  <p className="text-emerald-800"><M>{`X \\sim B(10, 0.25)`}</M></p>
+                  <p className="mt-1"><strong><M>{`P(X=3) = \\binom{10}{3} (0.25)^3 (0.75)^7 \\approx 0.25`}</M></strong></p>
                 </div>
               )}
             </CardContent>
@@ -299,7 +267,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 2: Loi Géométrique
-function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -310,35 +278,17 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-cyan-200 bg-cyan-50">
-            <AlertTitle className="text-cyan-800">Loi Géométrique G(p)</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Loi Géométrique G(p)"
+            formula="X \\sim G(p) : P(X=n) = q^{n-1} \\times p"
+            explanation="X suit une loi géométrique si elle représente le nombre d'essais pour obtenir le premier succès."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                X suit une loi géométrique si elle représente le nombre d'essais pour obtenir le premier succès.
-              </p>
-              <div className="bg-gradient-to-r from-cyan-100 to-teal-100 rounded-lg p-4">
-                <p className="text-center font-mono">X ~ G(p) : P(X=n) = q<sup>n−1</sup> × p</p>
-                <p className="text-sm text-center mt-2 text-slate-600">(n−1 échecs puis 1 succès)</p>
-              </div>
-              <div className="grid md:grid-cols-3 gap-4 bg-slate-50 rounded-lg p-4 border">
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Espérance</p>
-                  <p className="font-mono text-lg"><strong>E(X) = 1/p</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Variance</p>
-                  <p className="font-mono text-lg"><strong>V(X) = q/p²</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Écart-type</p>
-                  <p className="font-mono text-lg"><strong>σ(X) = √q/p</strong></p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid md:grid-cols-3 gap-4">
+            <PropertyBox title="Espérance" formula="E(X) = \\frac{1}{p}" />
+            <PropertyBox title="Variance" formula="V(X) = \\frac{q}{p^2}" />
+            <PropertyBox title="Écart-type" formula="\\sigma(X) = \\frac{\\sqrt{q}}{p}" />
+          </div>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -351,9 +301,9 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 On lance une pièce jusqu'à obtenir Pile. X = nombre de lancers nécessaires.
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>Si p = P(Pile) = 0.5, alors X ~ G(0.5)</p>
-                <p className="mt-2">E(X) = 1/0.5 = 2 lancers en moyenne</p>
-                <p className="mt-1">P(X=1) = 0.5, P(X=2) = 0.25, P(X=3) = 0.125...</p>
+                <p>Si <M>{`p = P(\\text{Pile}) = 0.5`}</M>, alors <M>{`X \\sim G(0.5)`}</M></p>
+                <p className="mt-2"><M>{`E(X) = \\frac{1}{0.5} = 2`}</M> lancers en moyenne</p>
+                <p className="mt-1"><M>{`P(X=1) = 0.5,\\ P(X=2) = 0.25,\\ P(X=3) = 0.125...`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -371,8 +321,8 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex6_2 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800">p = 4/32 = 1/8</p>
-                  <p className="mt-1"><strong>P(X=5) = (7/8)⁴ × (1/8) ≈ 0.073</strong></p>
+                  <p className="text-emerald-800"><M>{`p = \\frac{4}{32} = \\frac{1}{8}`}</M></p>
+                  <p className="mt-1"><strong><M>{`P(X=5) = \\left(\\frac{7}{8}\\right)^4 \\times \\frac{1}{8} \\approx 0.073`}</M></strong></p>
                 </div>
               )}
             </CardContent>
@@ -384,7 +334,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 3: Loi de Poisson
-function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -395,42 +345,28 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-cyan-200 bg-cyan-50">
-            <AlertTitle className="text-cyan-800">Loi de Poisson P(λ)</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Loi de Poisson P(λ)"
+            formula="X \\sim P(\\lambda) : P(X=k) = \\frac{e^{-\\lambda} \\lambda^k}{k!}"
+            explanation="La loi de Poisson modélise les files d'attente et les événements rares."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                La loi de Poisson modélise les <strong>fils d'attente</strong> et les événements rares.
-              </p>
-              <div className="bg-gradient-to-r from-cyan-100 to-teal-100 rounded-lg p-4">
-                <p className="text-center font-mono">X ~ P(λ) : P(X=k) = e<sup>−λ</sup> × λ<sup>k</sup> / k!</p>
-              </div>
-              <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-                <p className="text-amber-800"><strong>Applications :</strong></p>
-                <ul className="list-disc list-inside mt-2 space-y-1 text-amber-900">
-                  <li>Arrivée de clients à un guichet</li>
-                  <li>Apparitions de pannes d'un réseau</li>
-                  <li>Arrivée de malades aux urgences</li>
-                </ul>
-              </div>
-              <div className="grid md:grid-cols-3 gap-4 bg-slate-50 rounded-lg p-4 border">
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Espérance</p>
-                  <p className="font-mono text-lg"><strong>E(X) = λ</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Variance</p>
-                  <p className="font-mono text-lg"><strong>V(X) = λ</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Écart-type</p>
-                  <p className="font-mono text-lg"><strong>σ(X) = √λ</strong></p>
-                </div>
-              </div>
+          <Card className="border-amber-200 bg-amber-50">
+            <CardContent className="pt-4">
+              <p className="text-amber-800"><strong>Applications :</strong></p>
+              <ul className="list-disc list-inside mt-2 space-y-1 text-amber-900">
+                <li>Arrivée de clients à un guichet</li>
+                <li>Apparitions de pannes d'un réseau</li>
+                <li>Arrivée de malades aux urgences</li>
+              </ul>
             </CardContent>
           </Card>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            <PropertyBox title="Espérance" formula="E(X) = \\lambda" />
+            <PropertyBox title="Variance" formula="V(X) = \\lambda" />
+            <PropertyBox title="Écart-type" formula="\\sigma(X) = \\sqrt{\\lambda}" />
+          </div>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -442,10 +378,10 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <p className="text-slate-700">
                 La demande hebdomadaire d'un produit suit P(5). Calculer P(demande &gt; 10).
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>P(X &gt; 10) = 1 − P(X ≤ 10)</p>
-                <p className="mt-2">P(X ≤ 10) = Σ<sub>k=0</sub><sup>10</sup> e<sup>−5</sup> × 5<sup>k</sup> / k!</p>
-                <p className="mt-1"><strong>≈ 1 − 0.986 = 0.014</strong></p>
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
+                <p><M>{`P(X > 10) = 1 - P(X \\leq 10)`}</M></p>
+                <p className="mt-2"><M>{`P(X \\leq 10) = \\sum_{k=0}^{10} \\frac{e^{-5} \\cdot 5^k}{k!}`}</M></p>
+                <p className="mt-1"><strong><M>{`\\approx 1 - 0.986 = 0.014`}</M></strong></p>
               </div>
             </CardContent>
           </Card>
@@ -463,7 +399,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex6_3 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>P(X=0) = e<sup>−3</sup> ≈ 0.05 (5%)</strong></p>
+                  <p className="text-emerald-800"><strong><M>{`P(X=0) = e^{-3} \\approx 0.05`}</M> (5%)</strong></p>
                 </div>
               )}
             </CardContent>
@@ -475,7 +411,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 4: Loi Exponentielle
-function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -486,30 +422,16 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-cyan-200 bg-cyan-50">
-            <AlertTitle className="text-cyan-800">Loi Exponentielle E(α)</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Loi Exponentielle E(α)"
+            formula="X \\sim E(\\alpha) : f(x) = \\alpha e^{-\\alpha x},\\ x \\geq 0"
+            explanation="La loi exponentielle décrit le temps d'attente pour la réalisation d'un événement."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                La loi exponentielle décrit le <strong>temps d'attente</strong> pour la réalisation d'un événement.
-              </p>
-              <div className="bg-gradient-to-r from-cyan-100 to-teal-100 rounded-lg p-4">
-                <p className="text-center font-mono">X ~ E(α) : f(x) = αe<sup>−αx</sup> pour x ≥ 0</p>
-              </div>
-              <div className="grid md:grid-cols-2 gap-4 bg-slate-50 rounded-lg p-4 border">
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Espérance</p>
-                  <p className="font-mono text-lg"><strong>E(X) = 1/α</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Variance</p>
-                  <p className="font-mono text-lg"><strong>V(X) = 1/α²</strong></p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid md:grid-cols-2 gap-4">
+            <PropertyBox title="Espérance" formula="E(X) = \\frac{1}{\\alpha}" />
+            <PropertyBox title="Variance" formula="V(X) = \\frac{1}{\\alpha^2}" />
+          </div>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -521,10 +443,10 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <p className="text-slate-700">
                 Durée de vie d'un équipement : α = taux de panne.
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>Si E(X) = 1000 heures, alors α = 1/1000</p>
-                <p className="mt-2">P(X &gt; t) = e<sup>−αt</sup></p>
-                <p className="mt-1">P(X &gt; 500) = e<sup>−0.5</sup> ≈ 0.607</p>
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
+                <p>Si <M>{`E(X) = 1000`}</M> heures, alors <M>{`\\alpha = \\frac{1}{1000}`}</M></p>
+                <p className="mt-2"><M>{`P(X > t) = e^{-\\alpha t}`}</M></p>
+                <p className="mt-1"><M>{`P(X > 500) = e^{-0.5} \\approx 0.607`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -542,8 +464,8 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex6_4 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800">α = 1/10 = 0.1</p>
-                  <p className="mt-1"><strong>P(X &gt; 20) = e<sup>−2</sup> ≈ 0.135 (13.5%)</strong></p>
+                  <p className="text-emerald-800"><M>{`\\alpha = \\frac{1}{10} = 0.1`}</M></p>
+                  <p className="mt-1"><strong><M>{`P(X > 20) = e^{-2} \\approx 0.135`}</M> (13.5%)</strong></p>
                 </div>
               )}
             </CardContent>
@@ -555,7 +477,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 5: Loi Normale
-function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -566,34 +488,17 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-cyan-200 bg-cyan-50">
-            <AlertTitle className="text-cyan-800">Loi Normale N(m, σ)</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Loi Normale N(m, σ)"
+            formula="X \\sim N(m, \\sigma) : f(x) = \\frac{1}{\\sigma\\sqrt{2\\pi}} e^{-\\frac{(x-m)^2}{2\\sigma^2}}"
+            explanation="La loi normale est la plus importante en statistiques. Sa densité est une 'courbe en cloche'."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                La loi normale est la plus importante en statistiques. Sa densité est une "courbe en cloche".
-              </p>
-              <div className="bg-gradient-to-r from-cyan-100 to-teal-100 rounded-lg p-4">
-                <p className="text-center font-mono text-sm">X ~ N(m, σ) : f(x) = (1/σ√2π) × e<sup>−(x−m)²/2σ²</sup></p>
-              </div>
-              <div className="grid md:grid-cols-3 gap-4 bg-slate-50 rounded-lg p-4 border">
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Espérance</p>
-                  <p className="font-mono text-lg"><strong>E(X) = m</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Variance</p>
-                  <p className="font-mono text-lg"><strong>V(X) = σ²</strong></p>
-                </div>
-                <div className="text-center">
-                  <p className="text-sm text-slate-600">Écart-type</p>
-                  <p className="font-mono text-lg"><strong>σ(X) = σ</strong></p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+          <div className="grid md:grid-cols-3 gap-4">
+            <PropertyBox title="Espérance" formula="E(X) = m" />
+            <PropertyBox title="Variance" formula="V(X) = \\sigma^2" />
+            <PropertyBox title="Écart-type" formula="\\sigma(X) = \\sigma" />
+          </div>
 
           <Card className="border-amber-200 bg-amber-50">
             <CardHeader>
@@ -601,7 +506,7 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent>
               <p className="text-amber-900">
-                Si X ~ N(m, σ), alors T = (X − m)/σ ~ N(0, 1)
+                Si <M>{`X \\sim N(m, \\sigma)`}</M>, alors <M>{`T = \\frac{X - m}{\\sigma} \\sim N(0, 1)`}</M>
               </p>
               <p className="text-amber-800 text-sm mt-2">
                 On utilise la table de N(0,1) pour calculer les probabilités.
@@ -617,13 +522,13 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent className="pt-4">
               <p className="text-slate-700">
-                X ~ N(100, 15). Calculer P(X &gt; 130).
+                <M>{`X \\sim N(100, 15)`}</M>. Calculer P(X &gt; 130).
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>T = (130 − 100)/15 = 2</p>
-                <p className="mt-2">P(X &gt; 130) = P(T &gt; 2)</p>
-                <p className="mt-1">D'après la table : P(T ≤ 2) ≈ 0.977</p>
-                <p className="mt-1"><strong>P(T &gt; 2) = 1 − 0.977 = 0.023 (2.3%)</strong></p>
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
+                <p><M>{`T = \\frac{130 - 100}{15} = 2`}</M></p>
+                <p className="mt-2"><M>{`P(X > 130) = P(T > 2)`}</M></p>
+                <p className="mt-1">D'après la table : <M>{`P(T \\leq 2) \\approx 0.977`}</M></p>
+                <p className="mt-1"><strong><M>{`P(T > 2) = 1 - 0.977 = 0.023`}</M> (2.3%)</strong></p>
               </div>
             </CardContent>
           </Card>
@@ -641,8 +546,8 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex6_5 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800">T = (190 − 170)/10 = 2</p>
-                  <p className="mt-1"><strong>P(X &gt; 190) = P(T &gt; 2) ≈ 2.3%</strong></p>
+                  <p className="text-emerald-800"><M>{`T = \\frac{190 - 170}{10} = 2`}</M></p>
+                  <p className="mt-1"><strong><M>{`P(X > 190) = P(T > 2) \\approx 2.3\\%`}</M></strong></p>
                 </div>
               )}
             </CardContent>

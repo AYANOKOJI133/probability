@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
+import { Latex, Equation, Formula, DefinitionBox, PropertyBox, Calculation, M, D } from '@/components/ui/latex'
 
 interface Chapter1Props {
   onBack: () => void
@@ -221,7 +222,7 @@ export function Chapter1({ onBack, onPageComplete, completedPages }: Chapter1Pro
 }
 
 // Page 0: Introduction
-function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -259,8 +260,8 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2 text-sm text-blue-900">
-                      <li><strong>Ordre important :</strong> ABC ≠ BAC</li>
-                      <li><strong>Ordre non important :</strong> {`{A,B,C} = {B,A,C}`}</li>
+                      <li><strong>Ordre important :</strong> <M>{`ABC \\neq BAC`}</M></li>
+                      <li><strong>Ordre non important :</strong> <M>{`\\{A,B,C\\} = \\{B,A,C\\}`}</M></li>
                     </ul>
                   </CardContent>
                 </Card>
@@ -348,7 +349,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 <strong>Situation :</strong> Choisir 3 amis pour former une équipe.
               </p>
               <div className="bg-white rounded-lg p-4 border">
-                <p>L'équipe {`{Alice, Bob, Charlie}`} = {`{Charlie, Alice, Bob}`}</p>
+                <p>L'équipe {"{Alice, Bob, Charlie}"} = {"{Charlie, Alice, Bob}"}</p>
                 <p className="text-sm text-slate-600 mt-2">
                   → L'ordre ne compte pas, c'est une <strong>combinaison</strong>.
                 </p>
@@ -399,7 +400,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   {showSolution?.ex0_1 && (
                     <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                       <p className="text-emerald-800">
-                        <strong>Réponse :</strong> L'ordre NE compte PAS pour une main de cartes. {`{As♥, Roi♠, Dame♦}`} est la même main que {`{Dame♦, As♥, Roi♠`}. 
+                        <strong>Réponse :</strong> L'ordre NE compte PAS pour une main de cartes. {"{As♥, Roi♠, Dame♦}"} est la même main que {"{Dame♦, As♥, Roi♠}"}. 
                         C'est une <strong>combinaison sans remise</strong>.
                       </p>
                     </div>
@@ -407,7 +408,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 </div>
 
                 <div className="p-4 bg-slate-50 rounded-lg">
-                  <p className="font-medium">Question 2 : On forme un mot de 3 lettres avec l'alphabet {`{A, B, C}`}. Peut-on utiliser la même lettre plusieurs fois ?</p>
+                  <p className="font-medium">Question 2 : On forme un mot de 3 lettres avec l'alphabet {"{A, B, C}"}. Peut-on utiliser la même lettre plusieurs fois ?</p>
                   <div className="mt-3">
                     <Input 
                       placeholder="Votre réponse"
@@ -428,7 +429,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                     <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                       <p className="text-emerald-800">
                         <strong>Réponse :</strong> OUI, on peut répéter les lettres ! On peut former AAA, AAB, ABC, BBB, etc.
-                        C'est un <strong>arrangement avec répétition</strong>. Le nombre de mots est 3³ = 27.
+                        C'est un <strong>arrangement avec répétition</strong>. Le nombre de mots est <M>{`3^3 = 27`}</M>.
                       </p>
                     </div>
                   )}
@@ -443,7 +444,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 1: Arrangements - Définition
-function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -454,13 +455,11 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-blue-200 bg-blue-50">
-            <Calculator className="w-5 h-5 text-blue-600" />
-            <AlertTitle className="text-blue-800">Définition des Arrangements</AlertTitle>
-            <AlertDescription className="text-blue-900">
-              Soit un ensemble E de n objets. On appelle <strong>arrangements de p objets</strong> toutes les suites ordonnées de p objets pris parmi les n objets.
-            </AlertDescription>
-          </Alert>
+          <DefinitionBox 
+            title="Définition des Arrangements"
+            formula="A_n^p"
+            explanation="Soit un ensemble E de n objets. On appelle arrangements de p objets toutes les suites ordonnées de p objets pris parmi les n objets."
+          />
 
           <Card className="border-slate-200">
             <CardHeader>
@@ -470,14 +469,10 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="bg-slate-100 rounded-lg p-4">
-                <p className="text-slate-700">
-                  Le nombre d'arrangements de p objets parmi n est noté :
-                </p>
-                <div className="bg-white rounded-lg p-4 my-3 text-center text-xl font-mono border">
-                  A<sub>n</sub><sup>p</sup>
-                </div>
-              </div>
+              <p className="text-slate-700">
+                Le nombre d'arrangements de p objets parmi n est noté :
+              </p>
+              <Equation>{`A_n^p`}</Equation>
 
               <div className="grid md:grid-cols-2 gap-4">
                 <Card className="bg-emerald-50 border-emerald-200">
@@ -486,8 +481,8 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   </CardHeader>
                   <CardContent>
                     <ul className="space-y-2 text-sm text-emerald-900">
-                      <li>✓ <strong>1 ≤ p ≤ n</strong> (on ne peut pas prendre plus d'objets qu'il n'y en a)</li>
-                      <li>✓ <strong>(n, p) ∈ ℕ*²</strong> (n et p sont des entiers naturels non nuls)</li>
+                      <li>✓ <M>{`1 \\leq p \\leq n`}</M> (on ne peut pas prendre plus d'objets qu'il n'y en a)</li>
+                      <li>✓ <M>{`(n, p) \\in \\mathbb{N}^{*2}`}</M> (n et p sont des entiers naturels non nuls)</li>
                     </ul>
                   </CardContent>
                 </Card>
@@ -498,7 +493,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   </CardHeader>
                   <CardContent>
                     <p className="text-sm text-red-900">
-                      Si <strong>n &lt; p</strong>, alors <strong>A<sub>n</sub><sup>p</sup> = 0</strong>
+                      Si <M>{`n < p`}</M>, alors <M>{`A_n^p = 0`}</M>
                     </p>
                     <p className="text-xs text-red-700 mt-2">
                       On ne peut pas arranger plus d'objets qu'on en possède !
@@ -518,11 +513,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 Dans un arrangement, <strong>l'ordre des objets est important</strong>. 
                 Les suites (A, B, C) et (C, B, A) sont deux arrangements différents !
               </p>
-              <div className="bg-white rounded-lg p-4 mt-3 border">
-                <p className="font-mono text-center">
-                  (A, B) ≠ (B, A) → Ce sont 2 arrangements différents
-                </p>
-              </div>
+              <Equation>{`(A, B) \\neq (B, A) \\text{ → Ce sont 2 arrangements différents}`}</Equation>
             </CardContent>
           </Card>
         </TabsContent>
@@ -540,12 +531,12 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <div className="bg-white rounded-lg p-4 border space-y-3">
                 <p><strong>Analyse :</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>n = 10 athlètes</li>
-                  <li>p = 3 places sur le podium</li>
+                  <li><M>{`n = 10`}</M> athlètes</li>
+                  <li><M>{`p = 3`}</M> places sur le podium</li>
                   <li>L'ordre compte : être 1er ≠ être 2e</li>
                 </ul>
                 <p className="text-emerald-700 font-medium">
-                  → C'est un arrangement A<sub>10</sub><sup>3</sup>
+                  → C'est un arrangement <M>{`A_{10}^3`}</M>
                 </p>
               </div>
               
@@ -554,7 +545,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   <strong>Intuition :</strong> Pour le 1er rang : 10 choix possibles. Pour le 2e rang : 9 choix restants. Pour le 3e rang : 8 choix restants.
                 </p>
                 <p className="text-amber-900 font-bold mt-2">
-                  Total = 10 × 9 × 8 = 720 podiums possibles
+                  <M>{`\\text{Total} = 10 \\times 9 \\times 8 = 720 \\text{ podiums possibles}`}</M>
                 </p>
               </div>
             </CardContent>
@@ -572,8 +563,8 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <div className="bg-white rounded-lg p-4 border">
                 <p><strong>Analyse :</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>n = 10 chiffres (0,1,2,3,4,5,6,7,8,9)</li>
-                  <li>p = 4 positions</li>
+                  <li><M>{`n = 10`}</M> chiffres (0,1,2,3,4,5,6,7,8,9)</li>
+                  <li><M>{`p = 4`}</M> positions</li>
                   <li>Sans répétition (chiffres différents)</li>
                   <li>L'ordre compte</li>
                 </ul>
@@ -589,7 +580,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Question 1 : On a 5 lettres {`{A, B, C, D, E}`}. Combien de mots de 3 lettres différentes peut-on former si l'ordre compte ?</p>
+                <p className="font-medium">Question 1 : On a 5 lettres {"{A, B, C, D, E}"}. Combien de mots de 3 lettres différentes peut-on former si l'ordre compte ?</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse (nombre)"
@@ -613,7 +604,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                       <strong>Réponse :</strong> 60 mots différents
                     </p>
                     <p className="text-sm mt-2">
-                      <strong>Explication :</strong> C'est un arrangement A<sub>5</sub><sup>3</sup> = 5 × 4 × 3 = 60
+                      <strong>Explication :</strong> C'est un arrangement <M>{`A_5^3 = 5 \\times 4 \\times 3 = 60`}</M>
                     </p>
                     <p className="text-xs mt-1 text-emerald-600">
                       5 choix pour la 1ère lettre, puis 4 pour la 2e, puis 3 pour la 3e.
@@ -623,7 +614,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </div>
 
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Question 2 : Peut-on calculer A<sub>3</sub><sup>5</sup> ? Expliquez.</p>
+                <p className="font-medium">Question 2 : Peut-on calculer <M>{`A_3^5`}</M> ? Expliquez.</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -643,10 +634,10 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 {showSolution?.ex1_2 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> A<sub>3</sub><sup>5</sup> = 0
+                      <strong>Réponse :</strong> <M>{`A_3^5 = 0`}</M>
                     </p>
                     <p className="text-sm mt-2">
-                      <strong>Explication :</strong> n = 3 et p = 5. Comme n &lt; p (3 &lt; 5), il est impossible de choisir 5 objets parmi 3. Par définition, le résultat est 0.
+                      <strong>Explication :</strong> <M>{`n = 3`}</M> et <M>{`p = 5`}</M>. Comme <M>{`n < p`}</M> (<M>{`3 < 5`}</M>), il est impossible de choisir 5 objets parmi 3. Par définition, le résultat est 0.
                     </p>
                   </div>
                 )}
@@ -660,7 +651,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 2: Arrangements avec Répétition
-function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -671,26 +662,17 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-purple-200 bg-purple-50">
-            <Calculator className="w-5 h-5 text-purple-600" />
-            <AlertTitle className="text-purple-800">Arrangements avec Répétition</AlertTitle>
-            <AlertDescription className="text-purple-900">
-              Lorsqu'un objet peut être observé <strong>plusieurs fois</strong>, le nombre d'arrangements avec répétition est :
-            </AlertDescription>
-          </Alert>
-
-          <div className="bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl p-6 text-center">
-            <p className="text-slate-700 mb-2">Formule :</p>
-            <div className="bg-white rounded-lg p-4 text-3xl font-mono border-2 border-purple-300 inline-block px-8">
-              A<sub>n</sub><sup>p</sup> = n<sup>p</sup>
-            </div>
-          </div>
+          <DefinitionBox 
+            title="Arrangements avec Répétition"
+            formula="A_n^p = n^p"
+            explanation="Lorsqu'un objet peut être observé plusieurs fois, le nombre d'arrangements avec répétition est n puissance p."
+          />
 
           <Card className="border-slate-200">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
                 <span className="text-purple-500">🤔</span>
-                Pourquoi n<sup>p</sup> ?
+                Pourquoi <M>{`n^p`}</M> ?
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -703,11 +685,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 <li>On a <strong>n choix</strong> pour la <strong>3ème position</strong></li>
                 <li>... et ainsi de suite pour p positions</li>
               </ul>
-              <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
-                <p className="text-purple-800">
-                  <strong>Total :</strong> n × n × n × ... × n (p fois) = <strong>n<sup>p</sup></strong>
-                </p>
-              </div>
+              <PropertyBox title="Calcul Total" formula="n \\times n \\times n \\times \\cdots \\times n = n^p" />
             </CardContent>
           </Card>
         </TabsContent>
@@ -719,22 +697,24 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
               <p className="text-slate-700">
-                <strong>Énoncé :</strong> Soit E = {`{a, b, c, d}`}, combien de mots de 3 lettres peut-on former à partir des éléments de E ?
+                <strong>Énoncé :</strong> Soit <M>{`E = \\{a, b, c, d\\}`}</M>, combien de mots de 3 lettres peut-on former à partir des éléments de E ?
               </p>
               
               <div className="bg-white rounded-lg p-4 border space-y-3">
                 <p><strong>Solution pas à pas :</strong></p>
                 <ul className="list-disc list-inside space-y-2 text-slate-700">
-                  <li>n = 4 lettres disponibles (a, b, c, d)</li>
-                  <li>p = 3 positions à remplir</li>
+                  <li><M>{`n = 4`}</M> lettres disponibles (a, b, c, d)</li>
+                  <li><M>{`p = 3`}</M> positions à remplir</li>
                   <li>On peut répéter les lettres → arrangement avec répétition</li>
                 </ul>
                 
-                <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
-                  <p className="text-purple-800">
-                    <strong>Calcul :</strong> A<sub>4</sub><sup>3</sup> = 4³ = <strong>64 mots</strong>
-                  </p>
-                </div>
+                <Calculation 
+                  steps={[
+                    `A_4^3 = 4^3`,
+                    `= 4 \\times 4 \\times 4`
+                  ]}
+                  result="= 64 \\text{ mots}"
+                />
                 
                 <p className="text-sm text-slate-600">
                   Exemples de mots : aaa, aab, abc, ddd, bad, ...
@@ -754,13 +734,13 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               
               <div className="bg-white rounded-lg p-4 border">
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>n = 10 chiffres (0-9)</li>
-                  <li>p = 4 positions</li>
+                  <li><M>{`n = 10`}</M> chiffres (0-9)</li>
+                  <li><M>{`p = 4`}</M> positions</li>
                   <li>Avec répétition (1111 est possible)</li>
                 </ul>
                 <div className="bg-blue-50 rounded-lg p-3 mt-3 border border-blue-200">
-                  <p className="text-blue-800">
-                    <strong>Calcul :</strong> 10⁴ = <strong>10 000 codes PIN</strong>
+                  <p className="text-blue-800 text-center">
+                    <M>{`10^4 = 10\\,000 \\text{ codes PIN}`}</M>
                   </p>
                 </div>
               </div>
@@ -795,10 +775,10 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 {showSolution?.ex2_1 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> 26⁶ = <strong>308 915 776 mots de passe</strong>
+                      <strong>Réponse :</strong> <M>{`26^6 = 308\\,915\\,776`}</M> mots de passe
                     </p>
                     <p className="text-sm mt-2">
-                      n = 26 lettres, p = 6 positions. A<sub>26</sub><sup>6</sup> = 26⁶
+                      <M>{`n = 26`}</M> lettres, <M>{`p = 6`}</M> positions. <M>{`A_{26}^6 = 26^6`}</M>
                     </p>
                   </div>
                 )}
@@ -825,10 +805,10 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 {showSolution?.ex2_2 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> 6³ = <strong>216 résultats possibles</strong>
+                      <strong>Réponse :</strong> <M>{`6^3 = 216`}</M> résultats possibles
                     </p>
                     <p className="text-sm mt-2">
-                      n = 6 faces du dé, p = 3 lancers. Chaque lancer a 6 issues possibles.
+                      <M>{`n = 6`}</M> faces du dé, <M>{`p = 3`}</M> lancers. Chaque lancer a 6 issues possibles.
                     </p>
                   </div>
                 )}
@@ -842,7 +822,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 3: Arrangements sans Répétition
-function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -853,20 +833,11 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-blue-200 bg-blue-50">
-            <Calculator className="w-5 h-5 text-blue-600" />
-            <AlertTitle className="text-blue-800">Arrangements sans Répétition</AlertTitle>
-            <AlertDescription className="text-blue-900">
-              Lorsque chaque objet ne peut être observé qu'une <strong>seule fois</strong>, le nombre d'arrangements sans répétition est :
-            </AlertDescription>
-          </Alert>
-
-          <div className="bg-gradient-to-r from-blue-100 to-cyan-100 rounded-xl p-6 text-center">
-            <p className="text-slate-700 mb-2">Formule :</p>
-            <div className="bg-white rounded-lg p-4 text-2xl font-mono border-2 border-blue-300 inline-block px-6">
-              A<sub>n</sub><sup>p</sup> = n! / (n-p)!
-            </div>
-          </div>
+          <DefinitionBox 
+            title="Arrangements sans Répétition"
+            formula="A_n^p = \\frac{n!}{(n-p)!}"
+            explanation="Lorsque chaque objet ne peut être observé qu'une seule fois, le nombre d'arrangements sans répétition est le quotient de n! par (n-p)!."
+          />
 
           <Card className="border-slate-200">
             <CardHeader>
@@ -880,32 +851,41 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 Sans répétition, à chaque choix, on a un objet de moins disponible :
               </p>
               <ul className="list-disc list-inside space-y-2 text-slate-700 ml-4">
-                <li><strong>1ère position :</strong> n choix possibles</li>
-                <li><strong>2ème position :</strong> (n-1) choix restants</li>
-                <li><strong>3ème position :</strong> (n-2) choix restants</li>
+                <li><strong>1ère position :</strong> <M>{`n`}</M> choix possibles</li>
+                <li><strong>2ème position :</strong> <M>{`n-1`}</M> choix possibles</li>
+                <li><strong>3ème position :</strong> <M>{`n-2`}</M> choix possibles</li>
                 <li>...</li>
-                <li><strong>pème position :</strong> (n-p+1) choix restants</li>
+                <li><strong>pème position :</strong> <M>{`n-p+1`}</M> choix possibles</li>
               </ul>
-              <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
-                <p className="text-blue-800">
-                  <strong>Total :</strong> n × (n-1) × (n-2) × ... × (n-p+1)
-                </p>
-                <p className="text-blue-700 mt-2">
-                  = n! / (n-p)! (car on "enlève" les termes de 1 à n-p)
-                </p>
-              </div>
+              
+              <Calculation 
+                steps={[
+                  `A_n^p = n \\times (n-1) \\times (n-2) \\times \\cdots \\times (n-p+1)`,
+                  `= \\frac{n!}{(n-p)!}`
+                ]}
+                result="= \\frac{n!}{(n-p)!}"
+              />
             </CardContent>
           </Card>
 
           <Card className="border-amber-200 bg-amber-50">
             <CardHeader>
-              <CardTitle className="text-lg text-amber-800">📐 Rappel : La Factorielle</CardTitle>
+              <CardTitle className="text-lg text-amber-800">📌 Rappel : La Factorielle</CardTitle>
             </CardHeader>
-            <CardContent className="space-y-2">
-              <p className="text-amber-900">Par définition : <strong>n! = n × (n-1) × (n-2) × ... × 2 × 1</strong></p>
-              <p className="text-amber-800">Par convention : <strong>0! = 1</strong></p>
-              <div className="bg-white rounded p-2 mt-2 text-sm">
-                Exemples : 3! = 6, 4! = 24, 5! = 120, 6! = 720
+            <CardContent>
+              <Equation>{`n! = n \\times (n-1) \\times (n-2) \\times \\cdots \\times 2 \\times 1`}</Equation>
+              <p className="text-amber-900 mt-2">
+                Par convention : <M>{`0! = 1`}</M>
+              </p>
+              <div className="mt-3 grid grid-cols-4 gap-2 text-center">
+                <div className="bg-white rounded p-2 border"><M>{`0! = 1`}</M></div>
+                <div className="bg-white rounded p-2 border"><M>{`1! = 1`}</M></div>
+                <div className="bg-white rounded p-2 border"><M>{`2! = 2`}</M></div>
+                <div className="bg-white rounded p-2 border"><M>{`3! = 6`}</M></div>
+                <div className="bg-white rounded p-2 border"><M>{`4! = 24`}</M></div>
+                <div className="bg-white rounded p-2 border"><M>{`5! = 120`}</M></div>
+                <div className="bg-white rounded p-2 border"><M>{`6! = 720`}</M></div>
+                <div className="bg-white rounded p-2 border"><M>{`7! = 5040`}</M></div>
               </div>
             </CardContent>
           </Card>
@@ -914,25 +894,30 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exemple" className="space-y-4 mt-4">
           <Card className="border-emerald-200">
             <CardHeader className="bg-emerald-50">
-              <CardTitle className="text-lg text-emerald-800">Exemple : Course de 10 Athlètes</CardTitle>
+              <CardTitle className="text-lg text-emerald-800">Exemple du Cours (Page 7)</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
               <p className="text-slate-700">
-                <strong>Situation :</strong> 10 athlètes courent. Combien de podiums (1er, 2e, 3e) possibles ?
+                <strong>Énoncé :</strong> Combien de mots de 4 lettres différentes avec l'alphabet {"{A, B, C, D, E, F}"} ?
               </p>
               
               <div className="bg-white rounded-lg p-4 border space-y-3">
-                <p><strong>Solution :</strong></p>
+                <p><strong>Analyse :</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>n = 10, p = 3</li>
-                  <li>A<sub>10</sub><sup>3</sup> = 10! / (10-3)! = 10! / 7!</li>
-                  <li>= (10 × 9 × 8 × 7!) / 7! = 10 × 9 × 8</li>
+                  <li><M>{`n = 6`}</M> lettres disponibles</li>
+                  <li><M>{`p = 4`}</M> positions à remplir</li>
+                  <li>Lettres différentes → sans répétition</li>
+                  <li>L'ordre compte → arrangement</li>
                 </ul>
-                <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
-                  <p className="text-emerald-800 font-bold text-lg">
-                    A<sub>10</sub><sup>3</sup> = 720 podiums possibles
-                  </p>
-                </div>
+                
+                <Calculation 
+                  steps={[
+                    `A_6^4 = \\frac{6!}{(6-4)!} = \\frac{6!}{2!}`,
+                    `= \\frac{720}{2}`,
+                    `= 6 \\times 5 \\times 4 \\times 3`
+                  ]}
+                  result="= 360 \\text{ mots}"
+                />
               </div>
             </CardContent>
           </Card>
@@ -941,11 +926,11 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exercice" className="space-y-4 mt-4">
           <Card className="border-amber-200">
             <CardHeader className="bg-amber-50">
-              <CardTitle className="text-lg text-amber-800">Exercices</CardTitle>
+              <CardTitle className="text-lg text-amber-800">Exercices : Arrangements sans Répétition</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Calculer A<sub>8</sub><sup>3</sup></p>
+                <p className="font-medium">Question 1 : Calculer <M>{`A_8^3`}</M></p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -960,19 +945,23 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex3_1')}
                 >
+                  {showSolution?.ex3_1 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex3_1 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex3_1 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> A<sub>8</sub><sup>3</sup> = 8! / 5! = 8 × 7 × 6 = <strong>336</strong>
+                      <strong>Réponse :</strong> <M>{`A_8^3 = 336`}</M>
                     </p>
+                    <div className="text-sm mt-2">
+                      <M>{`A_8^3 = \\frac{8!}{(8-3)!} = \\frac{8!}{5!} = 8 \\times 7 \\times 6 = 336`}</M>
+                    </div>
                   </div>
                 )}
               </div>
 
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Combien de mots de 4 lettres différentes peut-on former avec l'alphabet {`{A, B, C, D, E, F}`}</p>
+                <p className="font-medium">Question 2 : Dans une classe de 20 élèves, on veut élire un président, un vice-président et un trésorier. Combien de bureaux possibles ?</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -987,12 +976,19 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex3_2')}
                 >
+                  {showSolution?.ex3_2 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex3_2 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex3_2 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> A<sub>6</sub><sup>4</sup> = 6! / 2! = 6 × 5 × 4 × 3 = <strong>360 mots</strong>
+                      <strong>Réponse :</strong> <M>{`A_{20}^3 = 6840`}</M> bureaux possibles
+                    </p>
+                    <div className="text-sm mt-2">
+                      <M>{`A_{20}^3 = 20 \\times 19 \\times 18 = 6840`}</M>
+                    </div>
+                    <p className="text-xs mt-1 text-emerald-600">
+                      L'ordre compte car les postes sont différents (président ≠ vice-président).
                     </p>
                   </div>
                 )}
@@ -1006,7 +1002,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 4: Permutations sans Répétition
-function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -1017,40 +1013,42 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-emerald-200 bg-emerald-50">
-            <Calculator className="w-5 h-5 text-emerald-600" />
-            <AlertTitle className="text-emerald-800">Définition des Permutations</AlertTitle>
-            <AlertDescription className="text-emerald-900">
-              On appelle <strong>permutations de n objets distincts</strong> toutes les suites ordonnées de n objets.
-            </AlertDescription>
-          </Alert>
-
-          <div className="bg-gradient-to-r from-emerald-100 to-teal-100 rounded-xl p-6 text-center">
-            <p className="text-slate-700 mb-2">Formule :</p>
-            <div className="bg-white rounded-lg p-4 text-3xl font-mono border-2 border-emerald-300 inline-block px-8">
-              P<sub>n</sub> = n!
-            </div>
-          </div>
+          <DefinitionBox 
+            title="Permutations sans Répétition"
+            formula="P_n = n!"
+            explanation="Une permutation est un arrangement où l'on prend TOUS les objets (p = n). C'est une réorganisation complète de l'ensemble."
+          />
 
           <Card className="border-slate-200">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <span className="text-emerald-500">💡</span>
-                Comprendre la Permutation
+                <span className="text-amber-500">🔑</span>
+                Relation avec les Arrangements
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-slate-700">
-                Une permutation est un cas particulier d'arrangement où <strong>p = n</strong> : on prend TOUS les objets et on les arrange.
+                Une permutation est un cas particulier d'arrangement où <M>{`p = n`}</M> :
               </p>
-              <div className="bg-emerald-50 rounded-lg p-4 border border-emerald-200">
-                <p className="text-emerald-800">
-                  A<sub>n</sub><sup>n</sup> = n! / (n-n)! = n! / 0! = n! / 1 = <strong>n!</strong>
+              
+              <Calculation 
+                steps={[
+                  `P_n = A_n^n = \\frac{n!}{(n-n)!} = \\frac{n!}{0!}`
+                ]}
+                result="= n!"
+              />
+              
+              <div className="bg-blue-50 rounded-lg p-4 border border-blue-200">
+                <p className="text-blue-800">
+                  <strong>Exemple :</strong> Avec 3 objets {"{A, B, C}"}, combien de façons de les ordonner ?
+                </p>
+                <p className="mt-2 text-center font-mono text-lg">
+                  <M>{`P_3 = 3! = 6`}</M>
+                </p>
+                <p className="text-sm text-blue-700 mt-2">
+                  Les 6 permutations : ABC, ACB, BAC, BCA, CAB, CBA
                 </p>
               </div>
-              <p className="text-slate-700">
-                <strong>En d'autres termes :</strong> De combien de façons peut-on ordonner n objets distincts ?
-              </p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -1058,41 +1056,27 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exemple" className="space-y-4 mt-4">
           <Card className="border-emerald-200">
             <CardHeader className="bg-emerald-50">
-              <CardTitle className="text-lg text-emerald-800">Exemple du Cours (Page 8)</CardTitle>
+              <CardTitle className="text-lg text-emerald-800">Exemple : Anagrammes</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
               <p className="text-slate-700">
-                <strong>Énoncé :</strong> Combien de manières de placer 8 convives autour d'une table ?
+                <strong>Question :</strong> Combien d'anagrammes du mot "MATH" ?
               </p>
               
               <div className="bg-white rounded-lg p-4 border space-y-3">
-                <p><strong>Solution :</strong></p>
+                <p><strong>Analyse :</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>n = 8 convives</li>
-                  <li>On arrange TOUS les convives → permutation</li>
-                  <li>P<sub>8</sub> = 8!</li>
+                  <li>4 lettres différentes (M, A, T, H)</li>
+                  <li>On utilise toutes les lettres</li>
+                  <li>L'ordre compte</li>
                 </ul>
-                <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
-                  <p className="text-emerald-800 font-bold text-lg">
-                    P<sub>8</sub> = 8! = 40 320 manières
-                  </p>
+                
+                <div className="bg-amber-50 rounded-lg p-4 border border-amber-200 text-center">
+                  <M displayMode>{`P_4 = 4! = 24 \\text{ anagrammes}`}</M>
                 </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-blue-200">
-            <CardHeader className="bg-blue-50">
-              <CardTitle className="text-lg text-blue-800">Exemple Simple</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-4 space-y-3">
-              <p className="text-slate-700">
-                <strong>Situation :</strong> De combien de façons peut-on ranger 3 livres sur une étagère ?
-              </p>
-              <div className="bg-white rounded-lg p-4 border">
-                <p>P<sub>3</sub> = 3! = 6 façons</p>
-                <p className="text-sm text-slate-600 mt-2">
-                  Les 6 permutations : ABC, ACB, BAC, BCA, CAB, CBA
+                
+                <p className="text-sm text-slate-600">
+                  Exemples : MATH, MAHT, MTAH, MTHA, ...
                 </p>
               </div>
             </CardContent>
@@ -1102,11 +1086,11 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exercice" className="space-y-4 mt-4">
           <Card className="border-amber-200">
             <CardHeader className="bg-amber-50">
-              <CardTitle className="text-lg text-amber-800">Exercices</CardTitle>
+              <CardTitle className="text-lg text-amber-800">Exercices : Permutations</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Combien d'anagrammes du mot "MATH" ?</p>
+                <p className="font-medium">Question 1 : Combien de façons d'asseoir 5 personnes sur un banc ?</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -1121,25 +1105,29 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex4_1')}
                 >
+                  {showSolution?.ex4_1 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex4_1 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex4_1 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> P<sub>4</sub> = 4! = <strong>24 anagrammes</strong>
+                      <strong>Réponse :</strong> <M>{`P_5 = 5! = 120`}</M> façons
                     </p>
-                    <p className="text-sm mt-2">4 lettres distinctes → 4! permutations</p>
+                    <p className="text-sm mt-2">
+                      C'est une permutation de 5 objets (les 5 personnes).
+                    </p>
                   </div>
                 )}
               </div>
 
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Une classe de 20 élèves. Combien de façons de les ranger en rang ?</p>
+                <p className="font-medium">Question 2 : Combien d'anagrammes du mot "PROBA" ?</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
                     value={userAnswers?.q4_2 || ''}
                     onChange={(e) => setUserAnswers({...userAnswers, q4_2: e.target.value})}
+                    type="number"
                   />
                 </div>
                 <Button 
@@ -1148,14 +1136,17 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex4_2')}
                 >
+                  {showSolution?.ex4_2 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex4_2 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex4_2 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> P<sub>20</sub> = 20! ≈ 2,43 × 10<sup>18</sup> façons
+                      <strong>Réponse :</strong> <M>{`P_5 = 5! = 120`}</M> anagrammes
                     </p>
-                    <p className="text-sm mt-2">C'est un nombre astronomique !</p>
+                    <p className="text-sm mt-2">
+                      5 lettres différentes, on les permute toutes.
+                    </p>
                   </div>
                 )}
               </div>
@@ -1168,7 +1159,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 5: Permutations avec Répétition
-function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -1179,42 +1170,44 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-purple-200 bg-purple-50">
-            <Calculator className="w-5 h-5 text-purple-600" />
-            <AlertTitle className="text-purple-800">Permutations avec Répétition</AlertTitle>
-            <AlertDescription className="text-purple-900">
-              S'il existe plusieurs répétitions d'un même objet parmi les n objets, le nombre de permutations doit être rapporté aux nombres de permutations des objets identiques.
-            </AlertDescription>
-          </Alert>
-
-          <div className="bg-gradient-to-r from-purple-100 to-pink-100 rounded-xl p-6 text-center">
-            <p className="text-slate-700 mb-2">Formule :</p>
-            <div className="bg-white rounded-lg p-4 text-2xl font-mono border-2 border-purple-300 inline-block px-6">
-              P<sub>n</sub> = n! / k!
-            </div>
-          </div>
+          <DefinitionBox 
+            title="Permutations avec Répétition"
+            formula="P_n^{(n_1, n_2, \\ldots, n_k)} = \\frac{n!}{n_1! \\times n_2! \\times \\cdots \\times n_k!}"
+            explanation="Quand certains objets sont identiques, on divise par les factorielles des répétitions. Si on a n objets dont n₁ objets de type 1, n₂ objets de type 2, etc."
+          />
 
           <Card className="border-slate-200">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <span className="text-purple-500">💡</span>
+                <span className="text-purple-500">🤔</span>
                 Comprendre la Formule
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-slate-700">
-                Si k objets sont identiques, permuter ces k objets entre eux ne change pas le résultat.
+                Si des objets sont <strong>identiques</strong>, les permuter entre eux ne crée pas de nouvelle disposition.
               </p>
-              <p className="text-slate-700">
-                On divise donc par k! pour éliminer les permutations "invisibles".
-              </p>
+              
               <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
-                <p className="text-purple-800">
-                  <strong>Formule générale :</strong> Si on a k<sub>1</sub> objets de type 1, k<sub>2</sub> objets de type 2, etc.
+                <p className="text-purple-800 font-medium mb-2">Exemple : Mot "ABA"</p>
+                <p className="text-purple-700">
+                  Sans correction : <M>{`3! = 6`}</M> permutations
                 </p>
-                <p className="text-purple-900 mt-2 font-mono text-center">
-                  P = n! / (k<sub>1</sub>! × k<sub>2</sub>! × ...)
+                <p className="text-purple-700">
+                  Mais A₁BA₂ = A₂BA₁ (les A sont identiques)
                 </p>
+                <p className="text-purple-800 font-medium mt-2">
+                  Avec correction : <M>{`\\frac{3!}{2!} = 3`}</M> permutations uniques
+                </p>
+              </div>
+              
+              <div className="bg-white rounded-lg p-4 border">
+                <p className="font-medium mb-2">Les 3 permutations uniques de "ABA" :</p>
+                <div className="flex gap-4 justify-center font-mono text-lg">
+                  <span className="bg-slate-100 px-3 py-1 rounded">AAB</span>
+                  <span className="bg-slate-100 px-3 py-1 rounded">ABA</span>
+                  <span className="bg-slate-100 px-3 py-1 rounded">BAA</span>
+                </div>
               </div>
             </CardContent>
           </Card>
@@ -1223,49 +1216,30 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exemple" className="space-y-4 mt-4">
           <Card className="border-emerald-200">
             <CardHeader className="bg-emerald-50">
-              <CardTitle className="text-lg text-emerald-800">Exemple du Cours (Page 9)</CardTitle>
+              <CardTitle className="text-lg text-emerald-800">Exemple : Anagrammes de "BANANE"</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
               <p className="text-slate-700">
-                <strong>Énoncé :</strong> Combien d'anagrammes du mot "INSTITUTIONNEL" ?
+                <strong>Question :</strong> Combien d'anagrammes du mot "BANANE" ?
               </p>
               
               <div className="bg-white rounded-lg p-4 border space-y-3">
-                <p><strong>Analyse :</strong></p>
-                <p className="text-slate-700">Le mot a 13 lettres avec répétitions :</p>
+                <p><strong>Analyse des lettres :</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>I : 3 fois</li>
-                  <li>N : 2 fois</li>
-                  <li>T : 3 fois</li>
-                  <li>O : 1 fois</li>
-                  <li>S : 1 fois</li>
-                  <li>U : 1 fois</li>
-                  <li>E : 1 fois</li>
-                  <li>L : 1 fois</li>
+                  <li>6 lettres au total : <M>{`n = 6`}</M></li>
+                  <li>3 A : <M>{`n_1 = 3`}</M></li>
+                  <li>2 N : <M>{`n_2 = 2`}</M></li>
+                  <li>1 B : <M>{`n_3 = 1`}</M></li>
+                  <li>1 E : <M>{`n_4 = 1`}</M></li>
                 </ul>
-                <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
-                  <p className="text-emerald-800 font-bold">
-                    P = 13! / (3! × 2! × 3!) = 86 486 400 anagrammes
-                  </p>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-blue-200">
-            <CardHeader className="bg-blue-50">
-              <CardTitle className="text-lg text-blue-800">Exemple Simple : MOT "ABA"</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-4 space-y-3">
-              <p className="text-slate-700">
-                <strong>Situation :</strong> Combien d'anagrammes de "ABA" ?
-              </p>
-              <div className="bg-white rounded-lg p-4 border">
-                <p>n = 3 lettres, A répété 2 fois</p>
-                <p className="font-mono mt-2">P = 3! / 2! = 6 / 2 = 3</p>
-                <p className="text-sm text-slate-600 mt-2">
-                  Les 3 anagrammes : AAB, ABA, BAA
-                </p>
+                
+                <Calculation 
+                  steps={[
+                    `P = \\frac{6!}{3! \\times 2! \\times 1! \\times 1!}`,
+                    `= \\frac{720}{6 \\times 2 \\times 1 \\times 1}`
+                  ]}
+                  result="= 60 \\text{ anagrammes}"
+                />
               </div>
             </CardContent>
           </Card>
@@ -1274,11 +1248,11 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exercice" className="space-y-4 mt-4">
           <Card className="border-amber-200">
             <CardHeader className="bg-amber-50">
-              <CardTitle className="text-lg text-amber-800">Exercices</CardTitle>
+              <CardTitle className="text-lg text-amber-800">Exercices : Permutations avec Répétition</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Combien d'anagrammes du mot "MISSISSIPPI" ?</p>
+                <p className="font-medium">Question 1 : Combien d'anagrammes du mot "MISSISSIPPI" ?</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -1293,22 +1267,23 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex5_1')}
                 >
+                  {showSolution?.ex5_1 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex5_1 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex5_1 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> 11! / (4! × 4! × 2!) = <strong>34 650 anagrammes</strong>
+                      <strong>Réponse :</strong> <M>{`\\frac{11!}{4! \\times 4! \\times 2!} = 34\\,650`}</M> anagrammes
                     </p>
                     <p className="text-sm mt-2">
-                      11 lettres : M(1), I(4), S(4), P(2)
+                      11 lettres : 1 M, 4 I, 4 S, 2 P
                     </p>
                   </div>
                 )}
               </div>
 
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Combien d'anagrammes du mot "BANANE" ?</p>
+                <p className="font-medium">Question 2 : Combien de façons d'aligner 3 boules rouges identiques et 2 boules bleues identiques ?</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -1323,15 +1298,16 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex5_2')}
                 >
+                  {showSolution?.ex5_2 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex5_2 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex5_2 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> 6! / (2! × 2!) = 720 / 4 = <strong>180 anagrammes</strong>
+                      <strong>Réponse :</strong> <M>{`\\frac{5!}{3! \\times 2!} = 10`}</M> façons
                     </p>
                     <p className="text-sm mt-2">
-                      6 lettres : B(1), A(2), N(2), E(1)
+                      5 boules : 3 rouges (identiques), 2 bleues (identiques)
                     </p>
                   </div>
                 )}
@@ -1345,7 +1321,7 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 6: Combinaisons sans Remise
-function Page6({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page6({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -1356,74 +1332,87 @@ function Page6({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-cyan-200 bg-cyan-50">
-            <Calculator className="w-5 h-5 text-cyan-600" />
-            <AlertTitle className="text-cyan-800">Définition des Combinaisons</AlertTitle>
-            <AlertDescription className="text-cyan-900">
-              On appelle <strong>combinaisons de p objets</strong> tout ensemble de p objets pris parmi n <strong>sans remise</strong> (disposition non ordonnée).
-            </AlertDescription>
-          </Alert>
-
-          <div className="bg-gradient-to-r from-cyan-100 to-blue-100 rounded-xl p-6 text-center">
-            <p className="text-slate-700 mb-2">Formule :</p>
-            <div className="bg-white rounded-lg p-4 text-2xl font-mono border-2 border-cyan-300 inline-block px-6">
-              C<sub>n</sub><sup>p</sup> = n! / (p! × (n-p)!)
-            </div>
-          </div>
+          <DefinitionBox 
+            title="Combinaisons sans Remise"
+            formula="C_n^p = \\binom{n}{p} = \\frac{n!}{p!(n-p)!}"
+            explanation="Une combinaison est une sélection de p objets parmi n où l'ORDRE NE COMPTE PAS. On note aussi cela avec le coefficient binomial."
+          />
 
           <Card className="border-slate-200">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <span className="text-cyan-500">🔑</span>
-                Point Clé : L'Ordre Ne Compte PAS
+                <span className="text-blue-500">🔑</span>
+                Relation Arrangement ↔ Combinaison
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <p className="text-slate-700">
-                Dans une combinaison, <strong>l'ordre n'a pas d'importance</strong>. 
+                Pour passer de l'arrangement à la combinaison, on divise par <M>{`p!`}</M> :
               </p>
-              <div className="bg-cyan-50 rounded-lg p-4 border border-cyan-200">
-                <p className="text-cyan-800">
-                  {`{A, B, C}`} = {`{C, B, A}`} → C'est la MÊME combinaison
+              
+              <Calculation 
+                steps={[
+                  `C_n^p = \\frac{A_n^p}{p!} = \\frac{n!}{p!(n-p)!}`
+                ]}
+                result="= \\binom{n}{p}"
+              />
+              
+              <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
+                <p className="text-amber-800">
+                  <strong>Pourquoi diviser par p! ?</strong>
                 </p>
-              </div>
-              <p className="text-slate-700 mt-4">
-                <strong>Relation avec les arrangements :</strong>
-              </p>
-              <p className="text-slate-600">
-                Une combinaison correspond à p! arrangements (car p objets peuvent être ordonnés de p! façons)
-              </p>
-              <div className="bg-white rounded-lg p-3 border">
-                <p className="font-mono text-center">
-                  C<sub>n</sub><sup>p</sup> = A<sub>n</sub><sup>p</sup> / p!
+                <p className="text-sm text-amber-700 mt-2">
+                  Pour p objets, il y a <M>{`p!`}</M> façons de les ordonner. 
+                  Comme l'ordre ne compte pas en combinaison, chaque combinaison compte p! fois dans l'arrangement.
                 </p>
               </div>
             </CardContent>
           </Card>
+
+          <PropertyBox title="Cas Partuliers Importants" formula="">
+            <div className="grid grid-cols-2 gap-2 mt-2">
+              <div className="bg-white rounded p-2 border text-center">
+                <M>{`\\binom{n}{0} = 1`}</M>
+              </div>
+              <div className="bg-white rounded p-2 border text-center">
+                <M>{`\\binom{n}{n} = 1`}</M>
+              </div>
+              <div className="bg-white rounded p-2 border text-center">
+                <M>{`\\binom{n}{1} = n`}</M>
+              </div>
+              <div className="bg-white rounded p-2 border text-center">
+                <M>{`\\binom{n}{p} = \\binom{n}{n-p}`}</M>
+              </div>
+            </div>
+          </PropertyBox>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
           <Card className="border-emerald-200">
             <CardHeader className="bg-emerald-50">
-              <CardTitle className="text-lg text-emerald-800">Exemple du Cours (Page 11)</CardTitle>
+              <CardTitle className="text-lg text-emerald-800">Exemple : Loto</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
               <p className="text-slate-700">
-                <strong>Énoncé :</strong> Combien d'équipes de Football peut-on former avec 20 joueurs ?
+                <strong>Question :</strong> Au loto, on tire 5 numéros parmi 49. Combien de combinaisons possibles ?
               </p>
               
               <div className="bg-white rounded-lg p-4 border space-y-3">
-                <p><strong>Solution :</strong></p>
+                <p><strong>Analyse :</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>n = 20 joueurs</li>
-                  <li>p = 11 joueurs par équipe</li>
-                  <li>L'ordre ne compte pas → combinaison</li>
+                  <li><M>{`n = 49`}</M> numéros</li>
+                  <li><M>{`p = 5`}</M> numéros à choisir</li>
+                  <li>L'ordre ne compte pas</li>
+                  <li>Sans remise</li>
                 </ul>
-                <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
-                  <p className="text-emerald-800">
-                    C<sub>20</sub><sup>11</sup> = 20! / (11! × 9!) = <strong>167 960 équipes</strong>
-                  </p>
-                </div>
+                
+                <Calculation 
+                  steps={[
+                    `\\binom{49}{5} = \\frac{49!}{5! \\times 44!}`,
+                    `= \\frac{49 \\times 48 \\times 47 \\times 46 \\times 45}{5 \\times 4 \\times 3 \\times 2 \\times 1}`
+                  ]}
+                  result="= 1\\,906\\,884 \\text{ combinaisons}"
+                />
               </div>
             </CardContent>
           </Card>
@@ -1432,11 +1421,11 @@ function Page6({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exercice" className="space-y-4 mt-4">
           <Card className="border-amber-200">
             <CardHeader className="bg-amber-50">
-              <CardTitle className="text-lg text-amber-800">Exercices</CardTitle>
+              <CardTitle className="text-lg text-amber-800">Exercices : Combinaisons</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Calculer C<sub>10</sub><sup>3</sup></p>
+                <p className="font-medium">Question 1 : Calculer <M>{`\\binom{10}{3}`}</M></p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -1451,24 +1440,29 @@ function Page6({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex6_1')}
                 >
+                  {showSolution?.ex6_1 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex6_1 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex6_1 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> C<sub>10</sub><sup>3</sup> = 10! / (3! × 7!) = (10×9×8)/(3×2×1) = <strong>120</strong>
+                      <strong>Réponse :</strong> <M>{`\\binom{10}{3} = 120`}</M>
                     </p>
+                    <div className="text-sm mt-2">
+                      <M>{`\\binom{10}{3} = \\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = 120`}</M>
+                    </div>
                   </div>
                 )}
               </div>
 
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Un jeu de 52 cartes. Combien de mains de 5 cartes ?</p>
+                <p className="font-medium">Question 2 : Dans un jeu de 52 cartes, combien de mains de 5 cartes possibles ?</p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
                     value={userAnswers?.q6_2 || ''}
                     onChange={(e) => setUserAnswers({...userAnswers, q6_2: e.target.value})}
+                    type="number"
                   />
                 </div>
                 <Button 
@@ -1477,13 +1471,17 @@ function Page6({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex6_2')}
                 >
+                  {showSolution?.ex6_2 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex6_2 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex6_2 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> C<sub>52</sub><sup>5</sup> = 2 598 960 mains possibles
+                      <strong>Réponse :</strong> <M>{`\\binom{52}{5} = 2\\,598\\,960`}</M> mains possibles
                     </p>
+                    <div className="text-sm mt-2">
+                      <M>{`\\binom{52}{5} = \\frac{52!}{5! \\times 47!}`}</M>
+                    </div>
                   </div>
                 )}
               </div>
@@ -1496,7 +1494,7 @@ function Page6({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 7: Combinaisons avec Remise
-function Page7({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page7({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -1507,38 +1505,25 @@ function Page7({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-pink-200 bg-pink-50">
-            <Calculator className="w-5 h-5 text-pink-600" />
-            <AlertTitle className="text-pink-800">Combinaisons avec Remise</AlertTitle>
-            <AlertDescription className="text-pink-900">
-              Le nombre de combinaisons de p objets pris parmi n <strong>avec remise</strong> est noté K<sub>n</sub><sup>p</sup>.
-            </AlertDescription>
-          </Alert>
-
-          <div className="bg-gradient-to-r from-pink-100 to-rose-100 rounded-xl p-6 text-center">
-            <p className="text-slate-700 mb-2">Formule :</p>
-            <div className="bg-white rounded-lg p-4 text-2xl font-mono border-2 border-pink-300 inline-block px-6">
-              K<sub>n</sub><sup>p</sup> = (n+p-1)! / (p! × (n-1)!)
-            </div>
-          </div>
+          <DefinitionBox 
+            title="Combinaisons avec Remise"
+            formula="K_n^p = \\binom{n+p-1}{p} = \\frac{(n+p-1)!}{p!(n-1)!}"
+            explanation="Une combinaison avec remise permet de choisir p objets parmi n, où chaque objet peut être choisi plusieurs fois et l'ordre ne compte pas."
+          />
 
           <Card className="border-slate-200">
             <CardHeader>
               <CardTitle className="text-lg flex items-center gap-2">
-                <span className="text-pink-500">💡</span>
-                Comprendre avec un Exemple
+                <span className="text-purple-500">🔑</span>
+                Formule Équivalente
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <p className="text-slate-700">
-                <strong>Exemple :</strong> Choisir 3 boules parmi 5 couleurs, avec remise.
-              </p>
-              <p className="text-slate-700">
-                On peut choisir plusieurs fois la même couleur. L'ordre ne compte pas.
-              </p>
-              <div className="bg-pink-50 rounded-lg p-4 border border-pink-200">
-                <p className="text-pink-800">
-                  K<sub>5</sub><sup>3</sup> = (5+3-1)! / (3! × 4!) = 7! / (3! × 4!) = <strong>35 combinaisons</strong>
+              <Equation>{`K_n^p = \\binom{n+p-1}{n-1}`}</Equation>
+              
+              <div className="bg-purple-50 rounded-lg p-4 border border-purple-200">
+                <p className="text-purple-800">
+                  <strong>💡 Astuce :</strong> Les combinaisons avec remise correspondent au nombre de façons de placer p objets identiques dans n boîtes.
                 </p>
               </div>
             </CardContent>
@@ -1548,25 +1533,33 @@ function Page7({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exemple" className="space-y-4 mt-4">
           <Card className="border-emerald-200">
             <CardHeader className="bg-emerald-50">
-              <CardTitle className="text-lg text-emerald-800">Exemple du Cours (Page 12)</CardTitle>
+              <CardTitle className="text-lg text-emerald-800">Exemple : Glaces</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
               <p className="text-slate-700">
-                <strong>Énoncé :</strong> Combien d'ensembles à 3 lettres à partir d'un alphabet à 5 lettres peut-on former avec remise ?
+                <strong>Question :</strong> Une glacier propose 4 parfums. Combien de façons de choisir 3 boules de glace ?
               </p>
               
               <div className="bg-white rounded-lg p-4 border space-y-3">
-                <p><strong>Solution :</strong></p>
+                <p><strong>Analyse :</strong></p>
                 <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>n = 5 lettres</li>
-                  <li>p = 3 lettres à choisir</li>
-                  <li>Avec remise, ordre ne compte pas</li>
+                  <li><M>{`n = 4`}</M> parfums disponibles</li>
+                  <li><M>{`p = 3`}</M> boules à choisir</li>
+                  <li>On peut prendre plusieurs fois le même parfum</li>
+                  <li>L'ordre ne compte pas</li>
                 </ul>
-                <div className="bg-emerald-50 rounded-lg p-3 border border-emerald-200">
-                  <p className="text-emerald-800">
-                    K<sub>5</sub><sup>3</sup> = 7! / (3! × 4!) = <strong>35 ensembles</strong>
-                  </p>
-                </div>
+                
+                <Calculation 
+                  steps={[
+                    `K_4^3 = \\binom{4+3-1}{3} = \\binom{6}{3}`,
+                    `= \\frac{6!}{3! \\times 3!}`
+                  ]}
+                  result="= 20 \\text{ façons}"
+                />
+                
+                <p className="text-sm text-slate-600">
+                  Exemples : (Vanille, Vanille, Vanille), (Chocolat, Fraise, Fraise), ...
+                </p>
               </div>
             </CardContent>
           </Card>
@@ -1575,11 +1568,11 @@ function Page7({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exercice" className="space-y-4 mt-4">
           <Card className="border-amber-200">
             <CardHeader className="bg-amber-50">
-              <CardTitle className="text-lg text-amber-800">Exercice</CardTitle>
+              <CardTitle className="text-lg text-amber-800">Exercices : Combinaisons avec Remise</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Une boulangerie propose 4 types de viennoiseries. Combien de choix de 6 viennoiseries (avec remise) ?</p>
+                <p className="font-medium">Question 1 : Calculer <M>{`K_5^3`}</M></p>
                 <div className="mt-3">
                   <Input 
                     placeholder="Votre réponse"
@@ -1594,13 +1587,17 @@ function Page7({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                   className="mt-2"
                   onClick={() => toggleSolution('ex7_1')}
                 >
+                  {showSolution?.ex7_1 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex7_1 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex7_1 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      <strong>Réponse :</strong> K<sub>4</sub><sup>6</sup> = 9! / (6! × 3!) = <strong>84 choix possibles</strong>
+                      <strong>Réponse :</strong> <M>{`K_5^3 = \\binom{7}{3} = 35`}</M>
                     </p>
+                    <div className="text-sm mt-2">
+                      <M>{`K_5^3 = \\binom{5+3-1}{3} = \\binom{7}{3} = 35`}</M>
+                    </div>
                   </div>
                 )}
               </div>
@@ -1613,7 +1610,7 @@ function Page7({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
 }
 
 // Page 8: Propriétés des Combinaisons
-function Page8({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page8({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -1624,116 +1621,74 @@ function Page8({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-indigo-200 bg-indigo-50">
-            <Calculator className="w-5 h-5 text-indigo-600" />
-            <AlertTitle className="text-indigo-800">Propriétés Fondamentales des Combinaisons</AlertTitle>
-          </Alert>
+          <Card className="border-slate-200">
+            <CardHeader>
+              <CardTitle className="text-lg flex items-center gap-2">
+                <span className="text-amber-500">📐</span>
+                Propriétés Fondamentales des Combinaisons
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <PropertyBox title="1. Symétrie" formula="\\binom{n}{p} = \\binom{n}{n-p}" />
+              
+              <PropertyBox title="2. Triangle de Pascal" formula="\\binom{n}{p} + \\binom{n}{p+1} = \\binom{n+1}{p+1}" />
+              
+              <PropertyBox title="3. Formule du Binôme de Newton" formula="(a+b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^{n-k} b^k" />
 
-          <div className="grid gap-4">
-            <Card className="border-slate-200">
-              <CardHeader className="bg-slate-50">
-                <CardTitle className="text-base">Propriété 1</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <div className="bg-white rounded-lg p-4 border text-center font-mono text-lg">
-                  C<sub>n</sub><sup>0</sup> = C<sub>n</sub><sup>n</sup> = 1
-                </div>
-                <p className="text-sm text-slate-600 mt-2">
-                  Il y a une seule façon de choisir 0 objet ou de choisir tous les objets.
-                </p>
-              </CardContent>
-            </Card>
+              <Card className="bg-blue-50 border-blue-200">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-base text-blue-800">Cas particulier : <M>{`a = b = 1`}</M></CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Equation>{`\\sum_{k=0}^{n} \\binom{n}{k} = 2^n`}</Equation>
+                  <p className="text-sm text-blue-700 mt-2">
+                    La somme des coefficients binomiaux d'une ligne du triangle de Pascal vaut <M>{`2^n`}</M>.
+                  </p>
+                </CardContent>
+              </Card>
+            </CardContent>
+          </Card>
 
-            <Card className="border-slate-200">
-              <CardHeader className="bg-slate-50">
-                <CardTitle className="text-base">Propriété 2</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <div className="bg-white rounded-lg p-4 border text-center font-mono text-lg">
-                  C<sub>n</sub><sup>1</sup> = C<sub>n</sub><sup>n-1</sup> = n
+          <Card className="border-purple-200 bg-purple-50">
+            <CardHeader>
+              <CardTitle className="text-lg text-purple-800">🔢 Triangle de Pascal</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <div className="text-center space-y-1 font-mono">
+                  <div><M>{`n=0: \\quad \\binom{0}{0}`}</M></div>
+                  <div><M>{`n=1: \\quad \\binom{1}{0} \\quad \\binom{1}{1}`}</M></div>
+                  <div><M>{`n=2: \\quad \\binom{2}{0} \\quad \\binom{2}{1} \\quad \\binom{2}{2}`}</M></div>
+                  <div><M>{`n=3: \\quad \\binom{3}{0} \\quad \\binom{3}{1} \\quad \\binom{3}{2} \\quad \\binom{3}{3}`}</M></div>
                 </div>
-                <p className="text-sm text-slate-600 mt-2">
-                  Il y a n façons de choisir 1 objet parmi n.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-slate-200">
-              <CardHeader className="bg-slate-50">
-                <CardTitle className="text-base">Propriété 3 - Symétrie</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <div className="bg-white rounded-lg p-4 border text-center font-mono text-lg">
-                  C<sub>n</sub><sup>k</sup> = C<sub>n</sub><sup>n-k</sup>
+              </div>
+              <div className="mt-4 bg-white rounded-lg p-3 border text-center">
+                <p className="text-sm text-purple-700 mb-2">Valeurs numériques :</p>
+                <div className="space-y-1 text-sm">
+                  <div>n=0: 1</div>
+                  <div>n=1: 1  1</div>
+                  <div>n=2: 1  2  1</div>
+                  <div>n=3: 1  3  3  1</div>
+                  <div>n=4: 1  4  6  4  1</div>
                 </div>
-                <p className="text-sm text-slate-600 mt-2">
-                  Choisir k objets parmi n équivaut à en exclure n-k.
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-amber-200">
-              <CardHeader className="bg-amber-50">
-                <CardTitle className="text-base text-amber-800">Propriété 4 - Formule de Pascal</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <div className="bg-white rounded-lg p-4 border text-center font-mono text-lg">
-                  C<sub>n-1</sub><sup>p-1</sup> + C<sub>n-1</sub><sup>p</sup> = C<sub>n</sub><sup>p</sup>
-                </div>
-                <p className="text-sm text-slate-600 mt-2">
-                  Cette propriété permet de construire le Triangle de Pascal !
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-blue-200">
-              <CardHeader className="bg-blue-50">
-                <CardTitle className="text-base text-blue-800">Propriété 5 - Binôme de Newton</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <div className="bg-white rounded-lg p-4 border text-center font-mono text-lg">
-                  (a + b)<sup>n</sup> = Σ<sub>k=0</sub><sup>n</sup> C<sub>n</sub><sup>k</sup> a<sup>k</sup> b<sup>n-k</sup>
-                </div>
-                <p className="text-sm text-slate-600 mt-2">
-                  Développement du binôme avec les coefficients binomiaux.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
+              </div>
+            </CardContent>
+          </Card>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
           <Card className="border-emerald-200">
             <CardHeader className="bg-emerald-50">
-              <CardTitle className="text-lg text-emerald-800">Exemple : Triangle de Pascal</CardTitle>
+              <CardTitle className="text-lg text-emerald-800">Exemple : Développement de <M>{`(a+b)^3`}</M></CardTitle>
             </CardHeader>
-            <CardContent className="pt-4">
-              <div className="overflow-x-auto">
-                <table className="mx-auto text-center">
-                  <tbody>
-                    <tr><td className="p-2">1</td></tr>
-                    <tr><td className="p-2">1 1</td></tr>
-                    <tr><td className="p-2">1 2 1</td></tr>
-                    <tr><td className="p-2">1 3 3 1</td></tr>
-                    <tr><td className="p-2">1 4 6 4 1</td></tr>
-                    <tr><td className="p-2">1 5 10 10 5 1</td></tr>
-                  </tbody>
-                </table>
-              </div>
-              <p className="text-sm text-slate-600 mt-4">
-                Chaque nombre est la somme des deux nombres au-dessus (Formule de Pascal).
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-blue-200">
-            <CardHeader className="bg-blue-50">
-              <CardTitle className="text-lg text-blue-800">Exemple : Binôme de Newton</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-4">
-              <p className="font-mono">(a + b)³ = C₃⁰a³b⁰ + C₃¹a²b¹ + C₃²a¹b² + C₃³a⁰b³</p>
-              <p className="font-mono mt-2">= 1·a³ + 3·a²b + 3·ab² + 1·b³</p>
-              <p className="font-mono mt-2 font-bold">= a³ + 3a²b + 3ab² + b³</p>
+            <CardContent className="pt-4 space-y-3">
+              <Calculation 
+                steps={[
+                  `(a+b)^3 = \\binom{3}{0}a^3b^0 + \\binom{3}{1}a^2b^1 + \\binom{3}{2}a^1b^2 + \\binom{3}{3}a^0b^3`,
+                  `= 1 \\cdot a^3 + 3 \\cdot a^2b + 3 \\cdot ab^2 + 1 \\cdot b^3`
+                ]}
+                result="= a^3 + 3a^2b + 3ab^2 + b^3"
+              />
             </CardContent>
           </Card>
         </TabsContent>
@@ -1741,44 +1696,67 @@ function Page8({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         <TabsContent value="exercice" className="space-y-4 mt-4">
           <Card className="border-amber-200">
             <CardHeader className="bg-amber-50">
-              <CardTitle className="text-lg text-amber-800">Exercices</CardTitle>
+              <CardTitle className="text-lg text-amber-800">Exercices : Propriétés</CardTitle>
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Développer (x + 2)⁴ avec le binôme de Newton</p>
+                <p className="font-medium">Question 1 : Calculer <M>{`\\binom{100}{98}`}</M> sans calculer de grandes factorielles.</p>
+                <div className="mt-3">
+                  <Input 
+                    placeholder="Votre réponse"
+                    value={userAnswers?.q8_1 || ''}
+                    onChange={(e) => setUserAnswers({...userAnswers, q8_1: e.target.value})}
+                    type="number"
+                  />
+                </div>
                 <Button 
                   variant="outline" 
                   size="sm" 
                   className="mt-2"
                   onClick={() => toggleSolution('ex8_1')}
                 >
+                  {showSolution?.ex8_1 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex8_1 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex8_1 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                    <p className="text-emerald-800 font-mono">
-                      (x + 2)⁴ = x⁴ + 8x³ + 24x² + 32x + 16
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
+                    <p className="text-emerald-800">
+                      <strong>Réponse :</strong> <M>{`\\binom{100}{98} = \\binom{100}{2} = 4950`}</M>
+                    </p>
+                    <p className="text-sm mt-2">
+                      Par symétrie : <M>{`\\binom{n}{p} = \\binom{n}{n-p}`}</M>
                     </p>
                   </div>
                 )}
               </div>
 
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Vérifier que C₇³ + C₇⁴ = C₈⁴</p>
+                <p className="font-medium">Question 2 : Calculer <M>{`\\sum_{k=0}^{10} \\binom{10}{k}`}</M></p>
+                <div className="mt-3">
+                  <Input 
+                    placeholder="Votre réponse"
+                    value={userAnswers?.q8_2 || ''}
+                    onChange={(e) => setUserAnswers({...userAnswers, q8_2: e.target.value})}
+                    type="number"
+                  />
+                </div>
                 <Button 
                   variant="outline" 
                   size="sm" 
                   className="mt-2"
                   onClick={() => toggleSolution('ex8_2')}
                 >
+                  {showSolution?.ex8_2 ? <ChevronUp className="w-4 h-4 mr-1" /> : <ChevronDown className="w-4 h-4 mr-1" />}
                   {showSolution?.ex8_2 ? 'Masquer' : 'Voir la solution'}
                 </Button>
                 {showSolution?.ex8_2 && (
-                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                  <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                     <p className="text-emerald-800">
-                      C₇³ = 35, C₇⁴ = 35, C₈⁴ = 70
+                      <strong>Réponse :</strong> <M>{`2^{10} = 1024`}</M>
                     </p>
-                    <p className="text-sm mt-1">35 + 35 = 70 ✓</p>
+                    <p className="text-sm mt-2">
+                      Par la formule du binôme avec <M>{`a = b = 1`}</M>.
+                    </p>
                   </div>
                 )}
               </div>

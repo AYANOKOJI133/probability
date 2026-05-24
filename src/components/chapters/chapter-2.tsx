@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ArrowLeft, ArrowRight, CheckCircle2, Lightbulb, BookOpen, Pencil, ChevronDown, ChevronUp } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
+import { Latex, Equation, Formula, DefinitionBox, PropertyBox, M, D } from '@/components/ui/latex'
 
 interface Chapter2Props {
   onBack: () => void
@@ -134,7 +135,7 @@ export function Chapter2({ onBack, onPageComplete, completedPages }: Chapter2Pro
   )
 }
 
-function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -152,35 +153,23 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
           <Card className="border-slate-200">
             <CardContent className="pt-4 space-y-4">
               <div className="space-y-3">
-                <div className="bg-slate-50 rounded-lg p-4 border">
-                  <h4 className="font-semibold text-slate-800">1. Ensemble de Parties P(E)</h4>
-                  <p className="text-slate-700 mt-2">
-                    Soit E un ensemble fini. <strong>P(E)</strong> est l'ensemble de toutes les parties (sous-ensembles) de E.
-                  </p>
-                  <p className="text-slate-600 text-sm mt-2">
-                    Exemple : Si E = {`{a, b}`}, alors P(E) = {`{∅, {a}, {b}, {a, b}}`}
-                  </p>
-                </div>
+                <DefinitionBox 
+                  title="1. Ensemble de Parties P(E)"
+                  formula="P(E) = \\{A \\mid A \\subseteq E\\}"
+                  explanation="Soit E un ensemble fini. P(E) est l'ensemble de toutes les parties (sous-ensembles) de E."
+                />
 
-                <div className="bg-slate-50 rounded-lg p-4 border">
-                  <h4 className="font-semibold text-slate-800">2. Cardinal d'un Ensemble</h4>
-                  <p className="text-slate-700 mt-2">
-                    Le <strong>cardinal</strong> de A (noté card(A) ou |A|) est le <strong>nombre d'éléments</strong> de A.
-                  </p>
-                  <p className="text-slate-600 text-sm mt-2">
-                    Exemple : Si A = {`{1, 2, 3, 4}`}, alors card(A) = 4
-                  </p>
-                </div>
+                <DefinitionBox 
+                  title="2. Cardinal d'un Ensemble"
+                  formula="\\text{card}(A) = |A|"
+                  explanation="Le cardinal de A est le nombre d'éléments de A."
+                />
 
-                <div className="bg-slate-50 rounded-lg p-4 border">
-                  <h4 className="font-semibold text-slate-800">3. Complémentaire</h4>
-                  <p className="text-slate-700 mt-2">
-                    Le <strong>complémentaire</strong> de A dans E (noté Ā) contient tous les éléments de E qui ne sont pas dans A.
-                  </p>
-                  <p className="text-slate-600 text-sm mt-2">
-                    Exemple : Si E = {`{1,2,3,4,5}`} et A = {`{1,2}`}, alors Ā = {`{3,4,5}`}
-                  </p>
-                </div>
+                <DefinitionBox 
+                  title="3. Complémentaire"
+                  formula="\\bar{A} = \\{x \\in E \\mid x \\notin A\\}"
+                  explanation="Le complémentaire de A dans E contient tous les éléments de E qui ne sont pas dans A."
+                />
               </div>
             </CardContent>
           </Card>
@@ -193,13 +182,13 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent className="pt-4">
               <p className="text-slate-700">
-                Soit E = {`{1, 2, 3}`}. Trouver P(E) et son cardinal.
+                Soit <M>{`E = \\{1, 2, 3\\}`}</M>. Trouver P(E) et son cardinal.
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p><strong>P(E) = </strong>{`{∅, {1}, {2}, {3}, {1,2}, {1,3}, {2,3}, {1,2,3}}`}</p>
+                <p><strong>P(E) = </strong><M>{`\\{\\emptyset, \\{1\\}, \\{2\\}, \\{3\\}, \\{1,2\\}, \\{1,3\\}, \\{2,3\\}, \\{1,2,3\\}\\}`}</M></p>
                 <p className="mt-2"><strong>card(P(E)) = 8 = 2³</strong></p>
                 <p className="text-sm text-slate-600 mt-2">
-                  En général : <strong>card(P(E)) = 2<sup>n</sup></strong> où n = card(E)
+                  En général : <strong><M>{`\\text{card}(P(E)) = 2^n`}</M></strong> où <M>{`n = \\text{card}(E)`}</M>
                 </p>
               </div>
             </CardContent>
@@ -213,7 +202,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent className="pt-4 space-y-4">
               <div className="p-4 bg-slate-50 rounded-lg">
-                <p className="font-medium">Soit E = {`{a, b, c, d}`}. Combien de sous-ensembles contient P(E) ?</p>
+                <p className="font-medium">Soit <M>{`E = \\{a, b, c, d\\}`}</M>. Combien de sous-ensembles contient P(E) ?</p>
                 <div className="mt-3">
                   <Input placeholder="Votre réponse" value={userAnswers?.q2_0 || ''} onChange={(e) => setUserAnswers({...userAnswers, q2_0: e.target.value})} type="number" />
                 </div>
@@ -222,8 +211,8 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 </Button>
                 {showSolution?.ex2_0 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                    <p className="text-emerald-800"><strong>Réponse :</strong> 2⁴ = <strong>16 sous-ensembles</strong></p>
-                    <p className="text-sm mt-2">card(E) = 4, donc card(P(E)) = 2⁴ = 16</p>
+                    <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`2^4 = 16`}</M> sous-ensembles</p>
+                    <p className="text-sm mt-2"><M>{`\\text{card}(E) = 4`}</M>, donc <M>{`\\text{card}(P(E)) = 2^4 = 16`}</M></p>
                   </div>
                 )}
               </div>
@@ -235,7 +224,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -251,33 +240,13 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
           </Alert>
 
           <div className="grid gap-3">
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">card(Ā) = card(E) − card(A)</div>
-                <p className="text-sm text-slate-600 text-center mt-2">Le complémentaire a le cardinal "restant"</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">card(A ∪ B) = card(A) + card(B) − card(A ∩ B)</div>
-                <p className="text-sm text-slate-600 text-center mt-2">On soustrait l'intersection (comptée deux fois)</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">card(A ∩ B̄) = card(A) − card(A ∩ B)</div>
-                <p className="text-sm text-slate-600 text-center mt-2">Éléments de A qui ne sont pas dans B</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">card(∅) = 0</div>
-                <p className="text-sm text-slate-600 text-center mt-2">L'ensemble vide a 0 éléments</p>
-              </CardContent>
-            </Card>
+            <PropertyBox title="Cardinal du Complémentaire" formula="\\text{card}(\\bar{A}) = \\text{card}(E) - \\text{card}(A)" />
+            
+            <PropertyBox title="Cardinal de l'Union" formula="\\text{card}(A \\cup B) = \\text{card}(A) + \\text{card}(B) - \\text{card}(A \\cap B)" />
+            
+            <PropertyBox title="Cardinal de la Différence" formula="\\text{card}(A \\cap \\bar{B}) = \\text{card}(A) - \\text{card}(A \\cap B)" />
+            
+            <PropertyBox title="Cardinal de l'Ensemble Vide" formula="\\text{card}(\\emptyset) = 0" />
           </div>
         </TabsContent>
 
@@ -291,9 +260,10 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 Dans une classe de 30 élèves : 18 font du sport, 12 font de la musique, 5 font les deux.
                 Combien d'élèves ne font ni sport ni musique ?
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3 space-y-2">
+              <div className="bg-white rounded-lg p-4 border mt-3 space-y-2 overflow-x-auto">
                 <p>Soit S = sport, M = musique</p>
-                <p>card(S ∪ M) = card(S) + card(M) − card(S ∩ M) = 18 + 12 − 5 = 25</p>
+                <p><M>{`\\text{card}(S \\cup M) = \\text{card}(S) + \\text{card}(M) - \\text{card}(S \\cap M)`}</M></p>
+                <p><M>{`\\text{card}(S \\cup M) = 18 + 12 - 5 = 25`}</M></p>
                 <p>Élèves ne faisant rien = 30 − 25 = <strong>5 élèves</strong></p>
               </div>
             </CardContent>
@@ -328,7 +298,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -339,35 +309,25 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-emerald-200 bg-emerald-50">
-            <AlertTitle className="text-emerald-800">Produit Cartésien</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Produit Cartésien"
+            formula="A \\times B = \\{(a, b) \\mid a \\in A, b \\in B\\}"
+            explanation="Le produit cartésien A × B est l'ensemble de tous les couples (a, b) où a ∈ A et b ∈ B."
+          />
+
+          <Formula title="Formule du Cardinal">
+            {`\\text{card}(A \\times B) = \\text{card}(A) \\times \\text{card}(B)`}
+          </Formula>
 
           <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <div className="bg-slate-50 rounded-lg p-4 border">
-                <h4 className="font-semibold text-slate-800">Définition</h4>
-                <p className="text-slate-700 mt-2">
-                  Le <strong>produit cartésien</strong> A × B est l'ensemble de tous les couples (a, b) où a ∈ A et b ∈ B.
-                </p>
-              </div>
-
-              <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-                <h4 className="font-semibold text-amber-800">Formule du Cardinal</h4>
-                <p className="font-mono text-xl text-center mt-2">
-                  card(A × B) = card(A) × card(B)
-                </p>
-              </div>
-
-              <div className="bg-slate-50 rounded-lg p-4 border">
-                <h4 className="font-semibold text-slate-800">Généralisation</h4>
-                <p className="text-slate-700 mt-2">
-                  Pour n ensembles A₁, A₂, ..., Aₙ :
-                </p>
-                <p className="font-mono text-center mt-2">
-                  card(A₁ × A₂ × ... × Aₙ) = ∏<sub>i=1</sub><sup>n</sup> card(Aᵢ)
-                </p>
-              </div>
+            <CardHeader>
+              <CardTitle className="text-lg">Généralisation</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-slate-700">
+                Pour n ensembles <M>{`A_1, A_2, \\ldots, A_n`}</M> :
+              </p>
+              <Equation>{`\\text{card}(A_1 \\times A_2 \\times \\cdots \\times A_n) = \\prod_{i=1}^{n} \\text{card}(A_i)`}</Equation>
             </CardContent>
           </Card>
         </TabsContent>
@@ -379,11 +339,11 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent className="pt-4">
               <p className="text-slate-700">
-                Soit A = {`{1, 2}`} et B = {`{a, b, c}`}. Calculer A × B.
+                Soit <M>{`A = \\{1, 2\\}`}</M> et <M>{`B = \\{a, b, c\\}`}</M>. Calculer A × B.
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p><strong>A × B = </strong>{`{(1,a), (1,b), (1,c), (2,a), (2,b), (2,c)}`}</p>
-                <p className="mt-2"><strong>card(A × B) = 2 × 3 = 6</strong></p>
+                <p><strong>A × B = </strong><M>{`\\{(1,a), (1,b), (1,c), (2,a), (2,b), (2,c)\\}`}</M></p>
+                <p className="mt-2"><strong><M>{`\\text{card}(A \\times B) = 2 \\times 3 = 6`}</M></strong></p>
               </div>
             </CardContent>
           </Card>
@@ -405,7 +365,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 </Button>
                 {showSolution?.ex2_2 && (
                   <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                    <p className="text-emerald-800"><strong>Réponse :</strong> 3 × 4 × 2 = <strong>24 menus</strong></p>
+                    <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`3 \\times 4 \\times 2 = 24`}</M> menus</p>
                   </div>
                 )}
               </div>

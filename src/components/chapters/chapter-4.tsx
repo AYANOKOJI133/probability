@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ArrowLeft, ArrowRight, CheckCircle2, Lightbulb, BookOpen, Pencil } from 'lucide-react'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
+import { Latex, Equation, Formula, DefinitionBox, PropertyBox, TheoremBox, M, D } from '@/components/ui/latex'
 
 interface Chapter4Props {
   onBack: () => void
@@ -126,7 +127,7 @@ export function Chapter4({ onBack, onPageComplete, completedPages }: Chapter4Pro
   )
 }
 
-function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -171,7 +172,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 Probabilité qu'un élève aime le football <strong>sachant que c'est un garçon</strong> ?
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>P(aime le football | garçon) = 12/18 = <strong>2/3</strong></p>
+                <p><M>{`P(\\text{aime le football} \\mid \\text{garçon}) = \\frac{12}{18} = \\frac{2}{3}`}</M></p>
                 <p className="text-sm text-slate-600 mt-2">
                   On restreint l'univers aux 18 garçons.
                 </p>
@@ -198,7 +199,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -209,28 +210,13 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-purple-200 bg-purple-50">
-            <AlertTitle className="text-purple-800">Définition de la Probabilité Conditionnelle</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Probabilité Conditionnelle"
+            formula="P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}"
+            explanation="Soit (Ω, A, P) un espace de probabilité et B un événement tel que P(B) > 0. La probabilité de A sachant B est définie par cette formule."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                Soit (Ω, A, P) un espace de probabilité et B un événement tel que P(B) &gt; 0.
-              </p>
-              <div className="bg-gradient-to-r from-purple-100 to-violet-100 rounded-lg p-6 text-center">
-                <p className="text-slate-700 mb-2">Probabilité de A sachant B :</p>
-                <div className="bg-white rounded-lg p-4 text-2xl font-mono border-2 border-purple-300 inline-block px-8">
-                  P(A|B) = P(A ∩ B) / P(B)
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-            <p className="text-amber-800"><strong>Propriété importante :</strong></p>
-            <p className="font-mono text-center mt-2">P(A) × P(B|A) = P(B) × P(A|B)</p>
-          </div>
+          <PropertyBox title="Propriété Importante" formula="P(A) \\times P(B \\mid A) = P(B) \\times P(A \\mid B)" />
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -242,10 +228,10 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <p className="text-slate-700">
                 On joue avec deux dés, un rouge et un blanc. Quelle est la probabilité d'avoir 2 six sachant que le dé blanc a donné six ?
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
                 <p><strong>Solution :</strong></p>
-                <p>P(2 six | dé blanc = 6) = P(les deux sont 6) / P(dé blanc = 6)</p>
-                <p className="mt-2">= (1/36) / (1/6) = <strong>1/6</strong></p>
+                <p><M>{`P(\\text{2 six} \\mid \\text{dé blanc} = 6) = \\frac{P(\\text{les deux sont 6})}{P(\\text{dé blanc} = 6)}`}</M></p>
+                <p className="mt-2"><M>{`= \\frac{1/36}{1/6} = \\frac{1}{6}`}</M></p>
                 <p className="text-sm text-slate-600 mt-2">
                   Sachant que le dé blanc est 6, il suffit que le dé rouge soit aussi 6 (probabilité 1/6).
                 </p>
@@ -260,7 +246,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-amber-800">Exercice</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="font-medium">P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2. Calculer P(A|B).</p>
+              <p className="font-medium"><M>{`P(A) = 0.4,\\ P(B) = 0.5,\\ P(A \\cap B) = 0.2`}</M>. Calculer <M>{`P(A \\mid B)`}</M>.</p>
               <div className="mt-3">
                 <Input placeholder="Votre réponse" value={userAnswers?.q4_1 || ''} onChange={(e) => setUserAnswers({...userAnswers, q4_1: e.target.value})} />
               </div>
@@ -269,7 +255,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex4_1 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>Réponse :</strong> P(A|B) = 0.2 / 0.5 = 0.4</p>
+                  <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`P(A \\mid B) = \\frac{0.2}{0.5} = 0.4`}</M></p>
                 </div>
               )}
             </CardContent>
@@ -280,7 +266,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -291,31 +277,16 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-purple-200 bg-purple-50">
-            <AlertTitle className="text-purple-800">Partition et Théorème des Probabilités Totales</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Partition"
+            formula="\\bigcup_{n \\geq 1} B_n = \\Omega \\quad \\text{et} \\quad B_i \\cap B_j = \\emptyset \\ (i \\neq j)"
+            explanation="Une suite (Bn)n≥1 d'événements est une partition de Ω si les Bn sont 2 à 2 disjoints et leur réunion est Ω."
+          />
 
-          <Card className="border-slate-200">
-            <CardHeader>
-              <CardTitle className="text-base">Définition : Partition</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <p className="text-slate-700">
-                Une suite (B<sub>n</sub>)<sub>n≥1</sub> d'événements est une <strong>partition de Ω</strong> si les B<sub>n</sub> sont 2 à 2 disjoints et leur réunion est Ω.
-              </p>
-            </CardContent>
-          </Card>
-
-          <Card className="border-purple-200 bg-purple-50">
-            <CardHeader>
-              <CardTitle className="text-base text-purple-800">Théorème des Probabilités Totales</CardTitle>
-            </CardHeader>
-            <CardContent className="pt-2">
-              <div className="font-mono text-center text-lg">
-                P(A) = Σ<sub>n</sub> P(A|B<sub>n</sub>) × P(B<sub>n</sub>)
-              </div>
-            </CardContent>
-          </Card>
+          <TheoremBox 
+            title="Théorème des Probabilités Totales"
+            formula="P(A) = \\sum_{n} P(A \\mid B_n) \\times P(B_n)"
+          />
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -328,11 +299,11 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 Une usine a 3 machines produisant respectivement 50%, 30%, 20% des pièces.
                 Taux de défaut : 2%, 3%, 5%.
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
                 <p><strong>Probabilité qu'une pièce soit défectueuse :</strong></p>
-                <p className="mt-2">P(D) = P(D|M₁)P(M₁) + P(D|M₂)P(M₂) + P(D|M₃)P(M₃)</p>
-                <p>= 0.02×0.5 + 0.03×0.3 + 0.05×0.2</p>
-                <p>= 0.01 + 0.009 + 0.01 = <strong>2.9%</strong></p>
+                <p className="mt-2"><M>{`P(D) = P(D \\mid M_1)P(M_1) + P(D \\mid M_2)P(M_2) + P(D \\mid M_3)P(M_3)`}</M></p>
+                <p><M>{`= 0.02 \\times 0.5 + 0.03 \\times 0.3 + 0.05 \\times 0.2`}</M></p>
+                <p><M>{`= 0.01 + 0.009 + 0.01 = 2.9\\%`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -349,11 +320,11 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 {showSolution?.ex4_2 ? 'Masquer' : 'Voir la solution'}
               </Button>
               {showSolution?.ex4_2 && (
-                <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                   <p className="text-emerald-800">
-                    P(R) = P(R|U₁)P(U₁) + P(R|U₂)P(U₂)
+                    <M>{`P(R) = P(R \\mid U_1)P(U_1) + P(R \\mid U_2)P(U_2)`}</M>
                   </p>
-                  <p className="mt-1">= (3/5)(1/2) + (1/5)(1/2) = 3/10 + 1/10 = <strong>4/10 = 0.4</strong></p>
+                  <p className="mt-1"><M>{`= \\frac{3}{5} \\times \\frac{1}{2} + \\frac{1}{5} \\times \\frac{1}{2} = \\frac{3}{10} + \\frac{1}{10} = \\frac{4}{10} = 0.4`}</M></p>
                 </div>
               )}
             </CardContent>
@@ -364,7 +335,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -375,18 +346,15 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-purple-200 bg-purple-50">
-            <AlertTitle className="text-purple-800">Théorème de Bayes</AlertTitle>
-          </Alert>
+          <TheoremBox 
+            title="Théorème de Bayes"
+            formula="P(B_k \\mid A) = \\frac{P(A \\mid B_k)P(B_k)}{\\sum_{n} P(A \\mid B_n)P(B_n)}"
+          />
 
-          <Card className="border-purple-200 bg-purple-50">
+          <Card className="border-slate-200">
             <CardContent className="pt-4">
-              <p className="text-slate-700 mb-2">Soit (B<sub>n</sub>) une partition de Ω. Pour tout k :</p>
-              <div className="bg-white rounded-lg p-4 text-center font-mono border">
-                P(B<sub>k</sub>|A) = P(A|B<sub>k</sub>)P(B<sub>k</sub>) / Σ<sub>n</sub> P(A|B<sub>n</sub>)P(B<sub>n</sub>)
-              </div>
-              <p className="text-sm text-slate-600 mt-3 text-center">
-                Permet de "retourner" les probabilités conditionnelles
+              <p className="text-slate-700 text-center">
+                Permet de <strong>"retourner"</strong> les probabilités conditionnelles
               </p>
             </CardContent>
           </Card>
@@ -404,10 +372,10 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <p className="text-slate-700 mt-2">
                 Quelle est la probabilité d'être malade si le test est positif ?
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>P(Malade|Positif) = P(Positif|Malade)P(Malade) / P(Positif)</p>
-                <p className="mt-2">P(Positif) = 0.99×0.01 + 0.05×0.99 = 0.0099 + 0.0495 = 0.0594</p>
-                <p className="mt-1">P(Malade|Positif) = 0.0099 / 0.0594 ≈ <strong>16.7%</strong></p>
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
+                <p><M>{`P(\\text{Malade} \\mid \\text{Positif}) = \\frac{P(\\text{Positif} \\mid \\text{Malade})P(\\text{Malade})}{P(\\text{Positif})}`}</M></p>
+                <p className="mt-2"><M>{`P(\\text{Positif}) = 0.99 \\times 0.01 + 0.05 \\times 0.99 = 0.0099 + 0.0495 = 0.0594`}</M></p>
+                <p className="mt-1"><M>{`P(\\text{Malade} \\mid \\text{Positif}) = \\frac{0.0099}{0.0594} \\approx 16.7\\%`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -424,9 +392,9 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 {showSolution?.ex4_3 ? 'Masquer' : 'Voir la solution'}
               </Button>
               {showSolution?.ex4_3 && (
-                <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg overflow-x-auto">
                   <p className="text-emerald-800">
-                    P(U₁|R) = (3/5 × 1/2) / (4/10) = (3/10) / (4/10) = <strong>3/4 = 75%</strong>
+                    <M>{`P(U_1 \\mid R) = \\frac{\\frac{3}{5} \\times \\frac{1}{2}}{\\frac{4}{10}} = \\frac{\\frac{3}{10}}{\\frac{4}{10}} = \\frac{3}{4} = 75\\%`}</M>
                   </p>
                 </div>
               )}
@@ -438,7 +406,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -449,32 +417,20 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-purple-200 bg-purple-50">
-            <AlertTitle className="text-purple-800">Définition de l'Indépendance</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Définition de l'Indépendance"
+            formula="P(A \\cap B) = P(A) \\times P(B)"
+            explanation="A et B sont indépendants si la réalisation de A n'affecte pas celle de B. Si P(B) > 0, cela équivaut à : P(A|B) = P(A)"
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                A et B sont <strong>indépendants</strong> si la réalisation de A n'affecte pas celle de B.
-              </p>
-              <div className="bg-gradient-to-r from-purple-100 to-violet-100 rounded-lg p-6 text-center">
-                <div className="bg-white rounded-lg p-4 text-2xl font-mono border-2 border-purple-300">
-                  P(A ∩ B) = P(A) × P(B)
-                </div>
-              </div>
-              <p className="text-slate-700">
-                Si P(B) &gt; 0, cela équivaut à : P(A|B) = P(A)
+          <Card className="border-amber-200 bg-amber-50">
+            <CardContent className="pt-4">
+              <p className="text-amber-800"><strong>Attention :</strong> Indépendance mutuelle ≠ Indépendance 2 à 2</p>
+              <p className="text-sm text-amber-700 mt-1">
+                L'indépendance mutuelle implique l'indépendance 2 à 2, mais la réciproque est fausse !
               </p>
             </CardContent>
           </Card>
-
-          <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-            <p className="text-amber-800"><strong>Attention :</strong> Indépendance mutuelle ≠ Indépendance 2 à 2</p>
-            <p className="text-sm text-amber-700 mt-1">
-              L'indépendance mutuelle implique l'indépendance 2 à 2, mais la réciproque est fausse !
-            </p>
-          </div>
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -487,8 +443,8 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 Lancer une pièce 2 fois. A = "1er lancer = Pile", B = "2ème lancer = Face"
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>P(A) = 1/2, P(B) = 1/2</p>
-                <p>P(A ∩ B) = P(Pile puis Face) = 1/4 = P(A) × P(B)</p>
+                <p><M>{`P(A) = \\frac{1}{2},\\ P(B) = \\frac{1}{2}`}</M></p>
+                <p><M>{`P(A \\cap B) = P(\\text{Pile puis Face}) = \\frac{1}{4} = P(A) \\times P(B)`}</M></p>
                 <p className="font-semibold mt-2">→ A et B sont indépendants</p>
               </div>
             </CardContent>
@@ -501,14 +457,14 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-amber-800">Exercice</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="font-medium">P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2. A et B sont-ils indépendants ?</p>
+              <p className="font-medium"><M>{`P(A) = 0.4,\\ P(B) = 0.5,\\ P(A \\cap B) = 0.2`}</M>. A et B sont-ils indépendants ?</p>
               <Button variant="outline" size="sm" className="mt-2" onClick={() => toggleSolution('ex4_4')}>
                 {showSolution?.ex4_4 ? 'Masquer' : 'Voir la solution'}
               </Button>
               {showSolution?.ex4_4 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                   <p className="text-emerald-800">
-                    P(A) × P(B) = 0.4 × 0.5 = 0.2 = P(A ∩ B)
+                    <M>{`P(A) \\times P(B) = 0.4 \\times 0.5 = 0.2 = P(A \\cap B)`}</M>
                   </p>
                   <p className="mt-1"><strong>OUI, A et B sont indépendants !</strong></p>
                 </div>

@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ArrowLeft, ArrowRight, CheckCircle2, Lightbulb, BookOpen, Pencil, ChevronDown, ChevronUp } from 'lucide-react'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
+import { Latex, Equation, Formula, DefinitionBox, PropertyBox, TheoremBox, M, D } from '@/components/ui/latex'
 
 interface Chapter3Props {
   onBack: () => void
@@ -128,7 +129,7 @@ export function Chapter3({ onBack, onPageComplete, completedPages }: Chapter3Pro
   )
 }
 
-function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -220,7 +221,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -236,30 +237,17 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
           </Alert>
 
           <div className="grid gap-4">
-            <Card className="border-slate-200">
-              <CardHeader className="bg-slate-50">
-                <CardTitle className="text-base">1. Épreuve Aléatoire</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <p className="text-slate-700">
-                  Une <strong>épreuve aléatoire</strong> est une expérience à plusieurs issues possibles ou résultats.
-                </p>
-                <p className="text-slate-600 text-sm mt-2">
-                  Exemple : Lancer un dé, tirer une carte, etc.
-                </p>
-              </CardContent>
-            </Card>
+            <DefinitionBox 
+              title="1. Épreuve Aléatoire"
+              formula=""
+              explanation="Une épreuve aléatoire est une expérience à plusieurs issues possibles ou résultats."
+            />
 
-            <Card className="border-slate-200">
-              <CardHeader className="bg-slate-50">
-                <CardTitle className="text-base">2. Univers Ω</CardTitle>
-              </CardHeader>
-              <CardContent className="pt-4">
-                <p className="text-slate-700">
-                  L'ensemble des résultats est appelé <strong>ensemble des états du monde</strong> ou <strong>univers</strong>, généralement noté <strong>Ω</strong>.
-                </p>
-              </CardContent>
-            </Card>
+            <DefinitionBox 
+              title="2. Univers Ω"
+              formula="\\Omega = \\{\\text{tous les résultats possibles}\\}"
+              explanation="L'ensemble des résultats est appelé ensemble des états du monde ou univers, généralement noté Ω."
+            />
           </div>
         </TabsContent>
 
@@ -271,23 +259,23 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             <CardContent className="pt-4 space-y-3">
               <div className="bg-white rounded-lg p-3 border">
                 <p className="font-medium">Lancer un dé équilibré :</p>
-                <p className="font-mono text-slate-700">Ω = {`{1, 2, 3, 4, 5, 6}`}</p>
+                <Equation>{`\\Omega = \\{1, 2, 3, 4, 5, 6\\}`}</Equation>
               </div>
               <div className="bg-white rounded-lg p-3 border">
                 <p className="font-medium">Jeter une pièce :</p>
-                <p className="font-mono text-slate-700">Ω = {`{P, F}`} (Pile, Face)</p>
+                <Equation>{`\\Omega = \\{P, F\\} \\text{ (Pile, Face)}`}</Equation>
               </div>
               <div className="bg-white rounded-lg p-3 border">
                 <p className="font-medium">Jeter une pièce n fois :</p>
-                <p className="font-mono text-slate-700">Ω = {`{P, F}`}<sup>n</sup></p>
+                <Equation>{`\\Omega = \\{P, F\\}^n`}</Equation>
               </div>
               <div className="bg-white rounded-lg p-3 border">
                 <p className="font-medium">Nombre de pannes d'une machine :</p>
-                <p className="font-mono text-slate-700">Ω = ℕ</p>
+                <Equation>{`\\Omega = \\mathbb{N}`}</Equation>
               </div>
               <div className="bg-white rounded-lg p-3 border">
                 <p className="font-medium">Durée de vie d'une machine :</p>
-                <p className="font-mono text-slate-700">Ω = ℝ<sup>+</sup></p>
+                <Equation>{`\\Omega = \\mathbb{R}^+`}</Equation>
               </div>
             </CardContent>
           </Card>
@@ -308,7 +296,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex3_1 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>Réponse :</strong> Ω = {`{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}`}</p>
+                  <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`\\Omega = \\{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12\\}`}</M></p>
                   <p className="text-sm mt-1">La somme de deux dés varie de 2 à 12</p>
                 </div>
               )}
@@ -320,7 +308,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -331,44 +319,27 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-blue-200 bg-blue-50">
-            <AlertTitle className="text-blue-800">Définition d'une Tribu</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Définition d'une Tribu"
+            formula="\\mathcal{A} \\subset \\mathcal{P}(\\Omega)"
+            explanation="Une famille de parties A ⊂ P(Ω) est une tribu si elle vérifie les trois axiomes suivants :"
+          />
 
           <Card className="border-slate-200">
             <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                Une famille de parties A ⊂ P(Ω) est une <strong>tribu</strong> si :
-              </p>
-              <div className="bg-slate-50 rounded-lg p-4 border space-y-2">
-                <p className="font-mono">1. ∅ ∈ A</p>
-                <p className="font-mono">2. Si A ∈ A alors Ā ∈ A</p>
-                <p className="font-mono">3. Si A<sub>n</sub> ∈ A, n ∈ ℕ alors ⋃<sub>n∈ℕ</sub> A<sub>n</sub> ∈ A</p>
+              <div className="bg-slate-50 rounded-lg p-4 border space-y-3">
+                <p className="font-mono"><M>{`1.\\ \\emptyset \\in \\mathcal{A}`}</M></p>
+                <p className="font-mono"><M>{`2.\\ \\text{Si } A \\in \\mathcal{A} \\text{ alors } \\bar{A} \\in \\mathcal{A}`}</M></p>
+                <p className="font-mono"><M>{`3.\\ \\text{Si } A_n \\in \\mathcal{A}, n \\in \\mathbb{N} \\text{ alors } \\bigcup_{n\\in\\mathbb{N}} A_n \\in \\mathcal{A}`}</M></p>
               </div>
             </CardContent>
           </Card>
 
           <div className="grid gap-3">
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <p><strong>Événement :</strong> Tout élément de la tribu A</p>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <p><strong>∅ :</strong> Événement impossible</p>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <p><strong>Ω :</strong> Événement certain</p>
-              </CardContent>
-            </Card>
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <p><strong>Événement élémentaire :</strong> Contient une seule éventualité</p>
-              </CardContent>
-            </Card>
+            <PropertyBox title="Événement" formula="A \\in \\mathcal{A}" />
+            <PropertyBox title="Événement Impossible" formula="\\emptyset" />
+            <PropertyBox title="Événement Certain" formula="\\Omega" />
+            <PropertyBox title="Événement Élémentaire" formula="\\{\\omega\\} \\text{ (une seule éventualité)}" />
           </div>
         </TabsContent>
 
@@ -378,13 +349,13 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-emerald-800">Exemple : Lancer d'un Dé</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="text-slate-700">Ω = {`{1, 2, 3, 4, 5, 6}`}</p>
-              <div className="bg-white rounded-lg p-4 border mt-3 space-y-2">
-                <p><strong>A :</strong> "obtenir un nombre pair" = {`{2, 4, 6}`}</p>
-                <p><strong>B :</strong> "obtenir un nombre ≥ 4" = {`{4, 5, 6}`}</p>
-                <p><strong>Ā :</strong> "ne pas obtenir un pair" = {`{1, 3, 5}`}</p>
-                <p><strong>A ∩ B :</strong> "pair et ≥ 4" = {`{4, 6}`}</p>
-                <p><strong>A ∪ B :</strong> "pair ou ≥ 4" = {`{2, 4, 5, 6}`}</p>
+              <p className="text-slate-700"><M>{`\\Omega = \\{1, 2, 3, 4, 5, 6\\}`}</M></p>
+              <div className="bg-white rounded-lg p-4 border mt-3 space-y-2 overflow-x-auto">
+                <p><strong>A :</strong> "obtenir un nombre pair" = <M>{`\\{2, 4, 6\\}`}</M></p>
+                <p><strong>B :</strong> "obtenir un nombre ≥ 4" = <M>{`\\{4, 5, 6\\}`}</M></p>
+                <p><strong>Ā :</strong> "ne pas obtenir un pair" = <M>{`\\{1, 3, 5\\}`}</M></p>
+                <p><strong>A ∩ B :</strong> "pair et ≥ 4" = <M>{`\\{4, 6\\}`}</M></p>
+                <p><strong>A ∪ B :</strong> "pair ou ≥ 4" = <M>{`\\{2, 4, 5, 6\\}`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -405,7 +376,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex3_2 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>Réponse :</strong> {`{3, 6}`}</p>
+                  <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`\\{3, 6\\}`}</M></p>
                 </div>
               )}
             </CardContent>
@@ -416,7 +387,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -427,23 +398,22 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-blue-200 bg-blue-50">
-            <AlertTitle className="text-blue-800">Définition d'une Probabilité</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Définition d'une Probabilité"
+            formula="P : \\mathcal{A} \\rightarrow [0, 1]"
+            explanation="On appelle probabilité sur (Ω, A) toute fonction P : A → [0, 1] vérifiant les axiomes de Kolmogorov :"
+          />
 
           <Card className="border-slate-200">
             <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                On appelle <strong>probabilité</strong> sur (Ω, A) toute fonction P : A → [0, 1] vérifiant :
-              </p>
               <div className="bg-slate-50 rounded-lg p-4 border space-y-3">
-                <p className="font-mono">1. P(Ω) = 1</p>
-                <p className="font-mono">2. Si A<sub>n</sub> ∈ A avec A<sub>i</sub> ∩ A<sub>j</sub> = ∅ (i ≠ j), alors :</p>
-                <p className="font-mono text-center">P(⋃<sub>n≥1</sub> A<sub>n</sub>) = Σ<sub>n≥1</sub> P(A<sub>n</sub>)</p>
+                <p><M>{`1.\\ P(\\Omega) = 1`}</M></p>
+                <p><M>{`2.\\ \\text{Si } A_n \\in \\mathcal{A} \\text{ avec } A_i \\cap A_j = \\emptyset\\ (i \\neq j)`}</M></p>
+                <Equation>{`P\\left(\\bigcup_{n \\geq 1} A_n\\right) = \\sum_{n \\geq 1} P(A_n)`}</Equation>
               </div>
               <div className="bg-amber-50 rounded-lg p-3 border border-amber-200">
                 <p className="text-amber-800 text-center font-semibold">
-                  Le triplet (Ω, A, P) est appelé un <strong>espace probabilisé</strong>.
+                  Le triplet <M>{`(\\Omega, \\mathcal{A}, P)`}</M> est appelé un <strong>espace probabilisé</strong>.
                 </p>
               </div>
             </CardContent>
@@ -456,8 +426,8 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-emerald-800">Exemple : Dé Équilibré</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="text-slate-700">Pour un dé équilibré : P({`{1}`}) = P({`{2}`}) = ... = P({`{6}`}) = 1/6</p>
-              <p className="text-slate-700 mt-2">P("nombre pair") = P({`{2, 4, 6}`}) = 3/6 = 1/2</p>
+              <p className="text-slate-700">Pour un dé équilibré : <M>{`P(\\{1\\}) = P(\\{2\\}) = \\cdots = P(\\{6\\}) = \\frac{1}{6}`}</M></p>
+              <p className="text-slate-700 mt-2"><M>{`P(\\text{"nombre pair"}) = P(\\{2, 4, 6\\}) = \\frac{3}{6} = \\frac{1}{2}`}</M></p>
             </CardContent>
           </Card>
         </TabsContent>
@@ -477,7 +447,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex3_3 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>Réponse :</strong> P({`{5, 6}`}) = 2/6 = 1/3</p>
+                  <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`P(\\{5, 6\\}) = \\frac{2}{6} = \\frac{1}{3}`}</M></p>
                 </div>
               )}
             </CardContent>
@@ -488,7 +458,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -504,33 +474,16 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
           </Alert>
 
           <div className="grid gap-3">
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">P(∅) = 0</div>
-                <p className="text-sm text-slate-600 text-center mt-2">L'événement impossible a une probabilité nulle</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">P(Ā) = 1 − P(A)</div>
-                <p className="text-sm text-slate-600 text-center mt-2">Le complémentaire a la probabilité "restante"</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-slate-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">Si A ⊂ B alors P(B) ≥ P(A)</div>
-                <p className="text-sm text-slate-600 text-center mt-2">Croissance de la probabilité</p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-amber-200">
-              <CardContent className="pt-4">
-                <div className="font-mono text-center text-lg">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
-                <p className="text-sm text-slate-600 text-center mt-2">Formule de Poincaré (ou formule d'addition)</p>
-              </CardContent>
-            </Card>
+            <PropertyBox title="Probabilité de l'Impossible" formula="P(\\emptyset) = 0" />
+            
+            <PropertyBox title="Probabilité du Complémentaire" formula="P(\\bar{A}) = 1 - P(A)" />
+            
+            <PropertyBox title="Croissance" formula="A \\subset B \\Rightarrow P(B) \\geq P(A)" />
+            
+            <TheoremBox 
+              title="Formule de Poincaré (Addition)"
+              formula="P(A \\cup B) = P(A) + P(B) - P(A \\cap B)"
+            />
           </div>
         </TabsContent>
 
@@ -540,11 +493,11 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-emerald-800">Exemple d'Application</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="text-slate-700">P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2</p>
-              <p className="text-slate-700 mt-2">Calculer P(A ∪ B) et P(Ā)</p>
+              <p className="text-slate-700"><M>{`P(A) = 0.4,\\ P(B) = 0.5,\\ P(A \\cap B) = 0.2`}</M></p>
+              <p className="text-slate-700 mt-2">Calculer <M>{`P(A \\cup B)`}</M> et <M>{`P(\\bar{A})`}</M></p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>P(A ∪ B) = 0.4 + 0.5 − 0.2 = <strong>0.7</strong></p>
-                <p>P(Ā) = 1 − 0.4 = <strong>0.6</strong></p>
+                <p><M>{`P(A \\cup B) = 0.4 + 0.5 - 0.2 = 0.7`}</M></p>
+                <p><M>{`P(\\bar{A}) = 1 - 0.4 = 0.6`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -556,7 +509,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-amber-800">Exercice</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="font-medium">P(A) = 0.3, P(B) = 0.4, P(A ∩ B) = 0.1. Calculer P(A ∪ B).</p>
+              <p className="font-medium"><M>{`P(A) = 0.3,\\ P(B) = 0.4,\\ P(A \\cap B) = 0.1`}</M>. Calculer <M>{`P(A \\cup B)`}</M>.</p>
               <div className="mt-3">
                 <Input placeholder="Votre réponse" value={userAnswers?.q3_4 || ''} onChange={(e) => setUserAnswers({...userAnswers, q3_4: e.target.value})} />
               </div>
@@ -565,7 +518,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex3_4 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>Réponse :</strong> P(A ∪ B) = 0.3 + 0.4 − 0.1 = 0.6</p>
+                  <p className="text-emerald-800"><strong>Réponse :</strong> <M>{`P(A \\cup B) = 0.3 + 0.4 - 0.1 = 0.6`}</M></p>
                 </div>
               )}
             </CardContent>
@@ -576,7 +529,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -587,23 +540,17 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-blue-200 bg-blue-50">
-            <AlertTitle className="text-blue-800">Cas Fini et Équiprobabilité</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Cas Fini et Équiprobabilité"
+            formula="P(A) = \\frac{|A|}{|\\Omega|} = \\frac{\\text{cas favorables}}{\\text{cas possibles}}"
+            explanation="Dans le cas où tous les singletons ont la même probabilité, on dit qu'il y a équiprobabilité."
+          />
 
           <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                Dans le cas où tous les singletons ont la même probabilité, on dit qu'il y a <strong>équiprobabilité</strong>.
+            <CardContent className="pt-4">
+              <p className="text-slate-700 text-center">
+                <strong>Probabilité = (Nombre de cas favorables) / (Nombre de cas possibles)</strong>
               </p>
-              <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-                <p className="text-amber-800 text-center font-semibold text-lg">
-                  Π(A) = |A| / |E|
-                </p>
-                <p className="text-sm text-amber-700 text-center mt-2">
-                  Probabilité = (Nombre de cas favorables) / (Nombre de cas possibles)
-                </p>
-              </div>
             </CardContent>
           </Card>
         </TabsContent>
@@ -620,9 +567,9 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <p className="text-slate-700">
                 <strong>A₂ :</strong> Obtenir au moins un double 6 en 24 lancers de deux dés
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>P(A₁) = 1 − (5/6)⁴ ≈ <strong>0.518</strong></p>
-                <p>P(A₂) = 1 − (35/36)²⁴ ≈ <strong>0.491</strong></p>
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
+                <p><M>{`P(A_1) = 1 - \\left(\\frac{5}{6}\\right)^4 \\approx 0.518`}</M></p>
+                <p><M>{`P(A_2) = 1 - \\left(\\frac{35}{36}\\right)^{24} \\approx 0.491`}</M></p>
                 <p className="text-sm text-slate-600 mt-2">
                   Le chevalier avait tort : A₁ est plus probable que A₂ !
                 </p>
@@ -643,9 +590,9 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex3_5 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800">Total : 6³ = 216 combinaisons</p>
-                  <p className="mt-2"><strong>Somme = 9 :</strong> 25 combinaisons → P = 25/216 ≈ 0.116</p>
-                  <p><strong>Somme = 10 :</strong> 27 combinaisons → P = 27/216 = 0.125</p>
+                  <p className="text-emerald-800">Total : <M>{`6^3 = 216`}</M> combinaisons</p>
+                  <p className="mt-2"><strong>Somme = 9 :</strong> 25 combinaisons → <M>{`P = \\frac{25}{216} \\approx 0.116`}</M></p>
+                  <p><strong>Somme = 10 :</strong> 27 combinaisons → <M>{`P = \\frac{27}{216} = 0.125`}</M></p>
                   <p className="text-sm mt-2">10 est effectivement plus probable que 9 !</p>
                 </div>
               )}

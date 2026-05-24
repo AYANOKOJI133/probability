@@ -8,6 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ArrowLeft, ArrowRight, CheckCircle2, Lightbulb, BookOpen, Pencil } from 'lucide-react'
 import { Alert, AlertTitle } from '@/components/ui/alert'
 import { Input } from '@/components/ui/input'
+import { Latex, Equation, Formula, DefinitionBox, PropertyBox, M, D } from '@/components/ui/latex'
 
 interface Chapter5Props {
   onBack: () => void
@@ -128,7 +129,7 @@ export function Chapter5({ onBack, onPageComplete, completedPages }: Chapter5Pro
   )
 }
 
-function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -139,23 +140,16 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-rose-200 bg-rose-50">
-            <AlertTitle className="text-rose-800">Définition</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Définition d'une Variable Aléatoire"
+            formula="X : \\Omega \\rightarrow \\mathbb{R}"
+            explanation="Une variable aléatoire est une application définie de Ω dans ℝ. À chaque événement élémentaire de Ω correspond un nombre réel x."
+          />
 
           <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                Une <strong>variable aléatoire</strong> est une application définie de Ω dans ℝ :
-              </p>
-              <div className="bg-gradient-to-r from-rose-100 to-pink-100 rounded-lg p-6 text-center">
-                <div className="bg-white rounded-lg p-4 text-xl font-mono border-2 border-rose-300">
-                  X : ω ↦ X(ω) = x
-                </div>
-              </div>
-              <p className="text-slate-700">
-                À chaque événement élémentaire de Ω correspond un <strong>nombre réel x</strong>.
-                La valeur x représente la <strong>réalisation</strong> de X.
+            <CardContent className="pt-4">
+              <p className="text-slate-700 text-center">
+                La valeur <M>{`x`}</M> représente la <strong>réalisation</strong> de X.
               </p>
             </CardContent>
           </Card>
@@ -168,14 +162,14 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             </CardHeader>
             <CardContent className="pt-4">
               <p className="text-slate-700">
-                Constitution d'une fratrie de 2 enfants : Ω = {`{GG, FF, FG, GF}`}
+                Constitution d'une fratrie de 2 enfants : <M>{`\\Omega = \\{GG, FF, FG, GF\\}`}</M>
               </p>
               <p className="text-slate-700 mt-2">
                 X = nombre de filles dans la famille
               </p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>X(GG) = 0, X(FG) = 1, X(GF) = 1, X(FF) = 2</p>
-                <p className="mt-2"><strong>X(Ω) = {`{0, 1, 2}`}</strong></p>
+                <p><M>{`X(GG) = 0,\\ X(FG) = 1,\\ X(GF) = 1,\\ X(FF) = 2`}</M></p>
+                <p className="mt-2"><strong><M>{`X(\\Omega) = \\{0, 1, 2\\}`}</M></strong></p>
               </div>
             </CardContent>
           </Card>
@@ -193,7 +187,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex5_0 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>X(Ω) = {`{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12}`}</strong></p>
+                  <p className="text-emerald-800"><strong><M>{`X(\\Omega) = \\{2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12\\}`}</M></strong></p>
                   <p className="text-sm mt-1">La somme varie de 2 (1+1) à 12 (6+6)</p>
                 </div>
               )}
@@ -205,7 +199,7 @@ function Page0({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -216,28 +210,11 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-rose-200 bg-rose-50">
-            <AlertTitle className="text-rose-800">Variable Aléatoire Discrète</AlertTitle>
-          </Alert>
-
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                Une variable aléatoire est <strong>discrète</strong> si elle ne prend que des valeurs isolées (discontinues).
-              </p>
-              <p className="text-slate-700">
-                Elle est caractérisée par sa <strong>loi de probabilité</strong> P<sub>X</sub> :
-              </p>
-              <div className="bg-slate-50 rounded-lg p-4 border">
-                <p className="font-mono text-center">
-                  P(X = x<sub>i</sub>) = p<sub>i</sub>
-                </p>
-                <p className="text-sm text-center mt-2 text-slate-600">
-                  avec Σp<sub>i</sub> = 1
-                </p>
-              </div>
-            </CardContent>
-          </Card>
+          <DefinitionBox 
+            title="Variable Aléatoire Discrète"
+            formula="P(X = x_i) = p_i \\quad \\text{avec} \\quad \\sum p_i = 1"
+            explanation="Une variable aléatoire est discrète si elle ne prend que des valeurs isolées (discontinues). Elle est caractérisée par sa loi de probabilité."
+          />
         </TabsContent>
 
         <TabsContent value="exemple" className="space-y-4 mt-4">
@@ -250,8 +227,8 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
                 Une boîte contient 5 jetons : -2, -1, 0, 1, 2. On tire 2 jetons.
                 X = somme des deux entiers.
               </p>
-              <div className="bg-white rounded-lg p-4 border mt-3">
-                <p><strong>X(Ω) = {`{-3, -2, -1, 0, 1, 2, 3}`}</strong></p>
+              <div className="bg-white rounded-lg p-4 border mt-3 overflow-x-auto">
+                <p><strong><M>{`X(\\Omega) = \\{-3, -2, -1, 0, 1, 2, 3\\}`}</M></strong></p>
                 <table className="w-full mt-2 text-sm">
                   <tr className="border-b"><td className="p-1">x</td><td>-3</td><td>-2</td><td>-1</td><td>0</td><td>1</td><td>2</td><td>3</td></tr>
                   <tr><td className="p-1">P(X=x)</td><td>1/10</td><td>1/10</td><td>2/10</td><td>2/10</td><td>2/10</td><td>1/10</td><td>1/10</td></tr>
@@ -274,9 +251,9 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               {showSolution?.ex5_1 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                   <p className="text-emerald-800">
-                    X(Ω) = {`{0, 1, 2, 3}`}
+                    <M>{`X(\\Omega) = \\{0, 1, 2, 3\\}`}</M>
                   </p>
-                  <p className="mt-1">P(X=0) = 1/8, P(X=1) = 3/8, P(X=2) = 3/8, P(X=3) = 1/8</p>
+                  <p className="mt-1"><M>{`P(X=0) = \\frac{1}{8},\\ P(X=1) = \\frac{3}{8},\\ P(X=2) = \\frac{3}{8},\\ P(X=3) = \\frac{1}{8}`}</M></p>
                 </div>
               )}
             </CardContent>
@@ -287,7 +264,7 @@ function Page1({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -298,26 +275,20 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-rose-200 bg-rose-50">
-            <AlertTitle className="text-rose-800">Fonction de Répartition</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Fonction de Répartition"
+            formula="F_X(t) = P(X \\leq t)"
+            explanation="La fonction de répartition correspond à la distribution des probabilités cumulées."
+          />
 
           <Card className="border-slate-200">
             <CardContent className="pt-4 space-y-4">
-              <div className="bg-gradient-to-r from-rose-100 to-pink-100 rounded-lg p-6 text-center">
-                <p className="text-slate-700 mb-2">F<sub>X</sub>(t) = P(X ≤ t)</p>
-              </div>
-              <p className="text-slate-700">
-                La fonction de répartition correspond à la distribution des <strong>probabilités cumulées</strong>.
-              </p>
-              <div className="bg-slate-50 rounded-lg p-4 border space-y-2">
-                <p><strong>Propriétés :</strong></p>
-                <ul className="list-disc list-inside space-y-1 text-slate-700">
-                  <li>F<sub>X</sub> est croissante</li>
-                  <li>lim<sub>t→-∞</sub> F<sub>X</sub>(t) = 0, lim<sub>t→+∞</sub> F<sub>X</sub>(t) = 1</li>
-                  <li>P(a &lt; X ≤ b) = F<sub>X</sub>(b) − F<sub>X</sub>(a)</li>
-                </ul>
-              </div>
+              <p><strong>Propriétés :</strong></p>
+              <ul className="list-disc list-inside space-y-1 text-slate-700">
+                <li><M>{`F_X`}</M> est croissante</li>
+                <li><M>{`\\lim_{t \\to -\\infty} F_X(t) = 0,\\quad \\lim_{t \\to +\\infty} F_X(t) = 1`}</M></li>
+                <li><M>{`P(a < X \\leq b) = F_X(b) - F_X(a)`}</M></li>
+              </ul>
             </CardContent>
           </Card>
         </TabsContent>
@@ -330,11 +301,11 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
             <CardContent className="pt-4">
               <p className="text-slate-700">Pour X avec P(X=0)=0.25, P(X=1)=0.5, P(X=2)=0.25 :</p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>F(−0.5) = 0</p>
-                <p>F(0) = 0.25</p>
-                <p>F(1) = 0.75</p>
-                <p>F(2) = 1</p>
-                <p className="mt-2">P(0 &lt; X ≤ 2) = F(2) − F(0) = 1 − 0.25 = 0.75</p>
+                <p><M>{`F(-0.5) = 0`}</M></p>
+                <p><M>{`F(0) = 0.25`}</M></p>
+                <p><M>{`F(1) = 0.75`}</M></p>
+                <p><M>{`F(2) = 1`}</M></p>
+                <p className="mt-2"><M>{`P(0 < X \\leq 2) = F(2) - F(0) = 1 - 0.25 = 0.75`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -352,7 +323,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex5_2 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>P(1 &lt; X ≤ 3) = F(3) − F(1) = 0.8 − 0.3 = 0.5</strong></p>
+                  <p className="text-emerald-800"><strong><M>{`P(1 < X \\leq 3) = F(3) - F(1) = 0.8 - 0.3 = 0.5`}</M></strong></p>
                 </div>
               )}
             </CardContent>
@@ -363,7 +334,7 @@ function Page2({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -374,30 +345,19 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-rose-200 bg-rose-50">
-            <AlertTitle className="text-rose-800">Variable Aléatoire Continue</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Variable Aléatoire Continue"
+            formula="P(a \\leq X \\leq b) = \\int_a^b f(x)\\,dx"
+            explanation="Une variable aléatoire est continue si elle peut prendre toutes les valeurs dans un intervalle donné. Pour une v.a.c, P(X = a) = 0."
+          />
 
           <Card className="border-slate-200">
             <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                Une variable aléatoire est <strong>continue</strong> si elle peut prendre toutes les valeurs dans un intervalle donné.
-              </p>
-              <p className="text-slate-700">
-                Pour une v.a.c, P(X = a) = 0 (probabilité nulle pour une valeur exacte).
-              </p>
-              <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-                <p className="text-amber-800"><strong>Densité de probabilité f :</strong></p>
-                <ul className="list-disc list-inside mt-2 space-y-1 text-amber-900">
-                  <li>f(x) ≥ 0 pour tout x</li>
-                  <li>∫<sub>-∞</sub><sup>+∞</sup> f(x)dx = 1</li>
-                </ul>
-              </div>
-              <div className="bg-slate-50 rounded-lg p-4 border">
-                <p className="font-mono text-center">
-                  P(a ≤ X ≤ b) = ∫<sub>a</sub><sup>b</sup> f(x)dx
-                </p>
-              </div>
+              <p className="text-amber-800"><strong>Densité de probabilité f :</strong></p>
+              <ul className="list-disc list-inside mt-2 space-y-1">
+                <li><M>{`f(x) \\geq 0`}</M> pour tout x</li>
+                <li><M>{`\\int_{-\\infty}^{+\\infty} f(x)\\,dx = 1`}</M></li>
+              </ul>
             </CardContent>
           </Card>
         </TabsContent>
@@ -429,7 +389,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex5_3 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>P(0.5 ≤ X ≤ 1.5) = (1.5 − 0.5) / 2 = 0.5</strong></p>
+                  <p className="text-emerald-800"><strong><M>{`P(0.5 \\leq X \\leq 1.5) = \\frac{1.5 - 0.5}{2} = 0.5`}</M></strong></p>
                 </div>
               )}
             </CardContent>
@@ -440,7 +400,7 @@ function Page3({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -451,41 +411,20 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-rose-200 bg-rose-50">
-            <AlertTitle className="text-rose-800">Espérance Mathématique</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Espérance Mathématique"
+            formula="E(X) = \\sum p_i x_i \\quad \\text{(discrète)}, \\quad E(X) = \\int t \\cdot f(t)\\,dt \\quad \\text{(continue)}"
+            explanation="L'espérance d'une variable aléatoire correspond à la moyenne des valeurs possibles pondérées par leurs probabilités."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                L'<strong>espérance</strong> d'une variable aléatoire correspond à la moyenne des valeurs possibles pondérées par leurs probabilités.
-              </p>
-              <div className="grid md:grid-cols-2 gap-4">
-                <Card className="bg-blue-50 border-blue-200">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base text-blue-800">V.A. Discrète</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="font-mono text-center">E(X) = Σ p<sub>i</sub>x<sub>i</sub></p>
-                  </CardContent>
-                </Card>
-                <Card className="bg-purple-50 border-purple-200">
-                  <CardHeader className="pb-2">
-                    <CardTitle className="text-base text-purple-800">V.A. Continue</CardTitle>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="font-mono text-center">E(X) = ∫ t·f(t)dt</p>
-                  </CardContent>
-                </Card>
-              </div>
-              <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-                <p className="text-amber-800"><strong>Propriétés :</strong></p>
-                <ul className="list-disc list-inside mt-2 space-y-1 text-amber-900">
-                  <li>E(aX + b) = aE(X) + b</li>
-                  <li>E(X + Y) = E(X) + E(Y)</li>
-                  <li>E(c) = c</li>
-                </ul>
-              </div>
+          <Card className="border-amber-200 bg-amber-50">
+            <CardContent className="pt-4">
+              <p className="text-amber-800"><strong>Propriétés :</strong></p>
+              <ul className="list-disc list-inside mt-2 space-y-1 text-amber-900">
+                <li><M>{`E(aX + b) = aE(X) + b`}</M></li>
+                <li><M>{`E(X + Y) = E(X) + E(Y)`}</M></li>
+                <li><M>{`E(c) = c`}</M></li>
+              </ul>
             </CardContent>
           </Card>
         </TabsContent>
@@ -496,9 +435,9 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-emerald-800">Exemple</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="text-slate-700">X avec valeurs {`{1, 2, 3}`} et probabilités {`{0.2, 0.5, 0.3}`}</p>
+              <p className="text-slate-700"><M>{`X`}</M> avec valeurs <M>{`\\{1, 2, 3\\}`}</M> et probabilités <M>{`\\{0.2, 0.5, 0.3\\}`}</M></p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>E(X) = 1×0.2 + 2×0.5 + 3×0.3 = 0.2 + 1.0 + 0.9 = <strong>2.1</strong></p>
+                <p><M>{`E(X) = 1 \\times 0.2 + 2 \\times 0.5 + 3 \\times 0.3 = 0.2 + 1.0 + 0.9 = 2.1`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -510,7 +449,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-amber-800">Exercice</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="font-medium">Calculer E(X) si X prend les valeurs {`{0, 1, 2}`} avec P(X=0)=0.3, P(X=1)=0.4, P(X=2)=0.3</p>
+              <p className="font-medium">Calculer E(X) si X prend les valeurs <M>{`\\{0, 1, 2\\}`}</M> avec P(X=0)=0.3, P(X=1)=0.4, P(X=2)=0.3</p>
               <div className="mt-3">
                 <Input placeholder="Votre réponse" value={userAnswers?.q5_4 || ''} onChange={(e) => setUserAnswers({...userAnswers, q5_4: e.target.value})} type="number" />
               </div>
@@ -519,7 +458,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               </Button>
               {showSolution?.ex5_4 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>E(X) = 0×0.3 + 1×0.4 + 2×0.3 = 1</strong></p>
+                  <p className="text-emerald-800"><strong><M>{`E(X) = 0 \\times 0.3 + 1 \\times 0.4 + 2 \\times 0.3 = 1`}</M></strong></p>
                 </div>
               )}
             </CardContent>
@@ -530,7 +469,7 @@ function Page4({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
   )
 }
 
-function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: any) {
+function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: { showSolution: Record<string, boolean>; toggleSolution: (key: string) => void; userAnswers: Record<string, string>; setUserAnswers: (answers: Record<string, string>) => void }) {
   return (
     <div className="space-y-6">
       <Tabs defaultValue="explication">
@@ -541,32 +480,21 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
         </TabsList>
 
         <TabsContent value="explication" className="space-y-4 mt-4">
-          <Alert className="border-rose-200 bg-rose-50">
-            <AlertTitle className="text-rose-800">Variance et Écart-Type</AlertTitle>
-          </Alert>
+          <DefinitionBox 
+            title="Variance et Écart-Type"
+            formula="V(X) = E((X - E(X))^2) = E(X^2) - (E(X))^2"
+            explanation="La variance mesure la dispersion autour de la moyenne."
+          />
 
-          <Card className="border-slate-200">
-            <CardContent className="pt-4 space-y-4">
-              <p className="text-slate-700">
-                La <strong>variance</strong> mesure la dispersion autour de la moyenne.
-              </p>
-              <div className="bg-gradient-to-r from-rose-100 to-pink-100 rounded-lg p-6 text-center">
-                <div className="bg-white rounded-lg p-4 text-xl font-mono border-2 border-rose-300">
-                  V(X) = E((X − E(X))²) = E(X²) − (E(X))²
-                </div>
-              </div>
-              <div className="bg-slate-50 rounded-lg p-4 border">
-                <p className="text-center font-mono">
-                  σ(X) = √V(X) <span className="text-slate-600">(écart-type)</span>
-                </p>
-              </div>
-              <div className="bg-amber-50 rounded-lg p-4 border border-amber-200">
-                <p className="text-amber-800"><strong>Propriétés :</strong></p>
-                <ul className="list-disc list-inside mt-2 space-y-1 text-amber-900">
-                  <li>V(aX + b) = a²V(X)</li>
-                  <li>σ(aX) = |a|σ(X)</li>
-                </ul>
-              </div>
+          <Equation>{`\\sigma(X) = \\sqrt{V(X)} \\quad \\text{(écart-type)}`}</Equation>
+
+          <Card className="border-amber-200 bg-amber-50">
+            <CardContent className="pt-4">
+              <p className="text-amber-800"><strong>Propriétés :</strong></p>
+              <ul className="list-disc list-inside mt-2 space-y-1 text-amber-900">
+                <li><M>{`V(aX + b) = a^2 V(X)`}</M></li>
+                <li><M>{`\\sigma(aX) = |a| \\sigma(X)`}</M></li>
+              </ul>
             </CardContent>
           </Card>
         </TabsContent>
@@ -577,10 +505,10 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-emerald-800">Exemple</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="text-slate-700">X avec E(X) = 2.1, E(X²) = 4.9</p>
+              <p className="text-slate-700"><M>{`X`}</M> avec <M>{`E(X) = 2.1,\\ E(X^2) = 4.9`}</M></p>
               <div className="bg-white rounded-lg p-4 border mt-3">
-                <p>V(X) = E(X²) − (E(X))² = 4.9 − 2.1² = 4.9 − 4.41 = <strong>0.49</strong></p>
-                <p className="mt-2">σ(X) = √0.49 = <strong>0.7</strong></p>
+                <p><M>{`V(X) = E(X^2) - (E(X))^2 = 4.9 - 2.1^2 = 4.9 - 4.41 = 0.49`}</M></p>
+                <p className="mt-2"><M>{`\\sigma(X) = \\sqrt{0.49} = 0.7`}</M></p>
               </div>
             </CardContent>
           </Card>
@@ -592,14 +520,14 @@ function Page5({ showSolution, toggleSolution, userAnswers, setUserAnswers }: an
               <CardTitle className="text-lg text-amber-800">Exercice</CardTitle>
             </CardHeader>
             <CardContent className="pt-4">
-              <p className="font-medium">Si E(X) = 3 et E(X²) = 11, calculer V(X) et σ(X).</p>
+              <p className="font-medium">Si <M>{`E(X) = 3`}</M> et <M>{`E(X^2) = 11`}</M>, calculer V(X) et σ(X).</p>
               <Button variant="outline" size="sm" className="mt-2" onClick={() => toggleSolution('ex5_5')}>
                 {showSolution?.ex5_5 ? 'Masquer' : 'Voir la solution'}
               </Button>
               {showSolution?.ex5_5 && (
                 <div className="mt-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
-                  <p className="text-emerald-800"><strong>V(X) = 11 − 9 = 2</strong></p>
-                  <p className="mt-1"><strong>σ(X) = √2 ≈ 1.414</strong></p>
+                  <p className="text-emerald-800"><strong><M>{`V(X) = 11 - 9 = 2`}</M></strong></p>
+                  <p className="mt-1"><strong><M>{`\\sigma(X) = \\sqrt{2} \\approx 1.414`}</M></strong></p>
                 </div>
               )}
             </CardContent>
